@@ -257,7 +257,7 @@ fun RecipesAndMatrixScreen(
     }
 
     if (showImportDialog) {
-        var xmlText by remember { mutableStateOf("") }
+        var xmlText by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showImportDialog = false },
             title = { Text("Import BeerXML") },

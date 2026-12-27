@@ -204,11 +204,11 @@ private fun AddHopDialog(
     onDismiss: () -> Unit,
     onAdd: (String, Double, Double, Int, HopUse) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var grams by remember { mutableStateOf("28.0") }
-    var alpha by remember { mutableStateOf("11.0") }
-    var mins by remember { mutableStateOf("15") }
-    var use by remember { mutableStateOf(HopUse.BOIL) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var grams by rememberSaveable { mutableStateOf("28.0") }
+    var alpha by rememberSaveable { mutableStateOf("11.0") }
+    var mins by rememberSaveable { mutableStateOf("15") }
+    var use by rememberSaveable { mutableStateOf(HopUse.BOIL) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -403,13 +403,13 @@ private fun EditWaterIonsDialog(
     onDismiss: () -> Unit,
     onSave: (WaterIonProfile) -> Unit,
 ) {
-    var name by remember { mutableStateOf(initial.name) }
-    var ca by remember { mutableStateOf(initial.calciumPpm.toString()) }
-    var mg by remember { mutableStateOf(initial.magnesiumPpm.toString()) }
-    var na by remember { mutableStateOf(initial.sodiumPpm.toString()) }
-    var cl by remember { mutableStateOf(initial.chloridePpm.toString()) }
-    var so4 by remember { mutableStateOf(initial.sulfatePpm.toString()) }
-    var hco3 by remember { mutableStateOf(initial.bicarbonatePpm.toString()) }
+    var name by rememberSaveable { mutableStateOf(initial.name) }
+    var ca by rememberSaveable { mutableStateOf(initial.calciumPpm.toString()) }
+    var mg by rememberSaveable { mutableStateOf(initial.magnesiumPpm.toString()) }
+    var na by rememberSaveable { mutableStateOf(initial.sodiumPpm.toString()) }
+    var cl by rememberSaveable { mutableStateOf(initial.chloridePpm.toString()) }
+    var so4 by rememberSaveable { mutableStateOf(initial.sulfatePpm.toString()) }
+    var hco3 by rememberSaveable { mutableStateOf(initial.bicarbonatePpm.toString()) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
