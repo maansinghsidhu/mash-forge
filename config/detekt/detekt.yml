@@ -1,0 +1,43 @@
+build:
+  maxIssues: 0
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  WildcardImport:
+    active: false
+  ReturnCount:
+    active: true
+    max: 5
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 95
+    ignoreAnnotated: ['Composable', 'Preview']
+  LongParameterList:
+    active: true
+    functionThreshold: 12
+    constructorThreshold: 12
+    ignoreAnnotated: ['Composable', 'Preview']
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 35
+    thresholdInClasses: 40
+    thresholdInInterfaces: 20
+    thresholdInObjects: 25
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 20
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable', 'Preview']
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: false

@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Precision Mash Tun / Pint Gauge -->
+    <path
+        android:fillColor="#FAF6F0"
+        android:pathData="M34,26 L74,26 L68,78 C67.6,81.4 64.8,84 61.4,84 L46.6,84 C43.2,84 40.4,81.4 40,78 Z" />
+    <!-- Foam Collar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26 L74,26 L72.8,36 L35.2,36 Z" />
+    <!-- Amber Wort Fill -->
+    <path
+        android:fillColor="#D97A00"
+        android:pathData="M35.8,40 L72.2,40 L67.2,77 C66.9,79.3 64.9,81 62.5,81 L45.5,81 C43.1,81 41.1,79.3 40.8,77 Z" />
+    <!-- Gauge Graduation Ticks -->
+    <path
+        android:fillColor="#1C1612"
+        android:pathData="M43,48h10v2.5h-10zM43,57h14v2.5h-14zM43,66h10v2.5h-10z" />
+</vector>

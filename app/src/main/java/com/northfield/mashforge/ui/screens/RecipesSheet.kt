@@ -1,0 +1,283 @@
+package com.northfield.mashforge.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.data.billing.AppTier
+import com.northfield.mashforge.domain.model.BrewRecipe
+import com.northfield.mashforge.domain.model.WaterIonProfile
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun RecipesAndMatrixScreen(
+    recipes: List<BrewRecipe>,
+    activeRecipeId: String,
+    waterProfiles: List<WaterIonProfile>,
+    tier: AppTier,
+    onSelectRecipe: (String) -> Unit,
+    onCreateRecipe: (String, String, Double) -> Boolean,
+    onImportBeerXml: (String) -> Boolean,
+    onOpenPro: () -> Unit,
+    onBack: () -> Unit,
+) {
+    var showNewDialog by remember { mutableStateOf(false) }
+    var showImportDialog by remember { mutableStateOf(false) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Recipes & Water Matrix") },
+                navigationIcon = {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.testTag("btn_recipes_back"),
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = { showNewDialog = true },
+                    modifier = Modifier.testTag("btn_new_recipe"),
+                ) {
+                    Icon(Icons.Filled.Add, contentDescription = null)
+                    Text(" New Batch", modifier = Modifier.padding(start = 4.dp))
+                }
+                OutlinedButton(
+                    onClick = { showImportDialog = true },
+                    modifier = Modifier.testTag("btn_import_beerxml"),
+                ) {
+                    Text("Import BeerXML")
+                }
+            }
+
+            recipes.forEach { recipe ->
+                val isSelected = recipe.id == activeRecipeId
+                Surface(
+                    onClick = {
+                        onSelectRecipe(recipe.id)
+                        onBack()
+                    },
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+                    border = BorderStroke(
+                        width = if (isSelected) 2.dp else 1.dp,
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        },
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("recipe_card_${recipe.id}"),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(recipe.name, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = "${recipe.styleName} · ${recipe.batchVolumeLiters} L · " +
+                                    "Target pH ${recipe.targetMashPh}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (isSelected) {
+                            Icon(Icons.Filled.Check, contentDescription = "Active")
+                        }
+                    }
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Water Profile Matrix", style = MaterialTheme.typography.titleMedium)
+                        if (tier != AppTier.PRO) {
+                            TextButton(onClick = onOpenPro) {
+                                Text("Pro Matrix")
+                            }
+                        }
+                    }
+                    if (tier == AppTier.PRO) {
+                        waterProfiles.take(6).forEach { wp ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    text = wp.name,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text = "Ca ${wp.calciumPpm.toInt()} · SO₄ ${wp.sulfatePpm.toInt()} · " +
+                                        "Cl ${wp.chloridePpm.toInt()}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.secondary,
+                                )
+                            }
+                        }
+                    } else {
+                        Text(
+                            text = "Compare all municipal and target profiles side-by-side in MashForge Pro.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showNewDialog) {
+        var name by remember { mutableStateOf("") }
+        var style by remember { mutableStateOf("American IPA") }
+        var volume by remember { mutableStateOf("20.0") }
+        AlertDialog(
+            onDismissRequest = { showNewDialog = false },
+            title = { Text("Create New Batch") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text("Batch Name") },
+                        singleLine = true,
+                        modifier = Modifier.testTag("input_new_recipe_name"),
+                    )
+                    OutlinedTextField(
+                        value = style,
+                        onValueChange = { style = it },
+                        label = { Text("BJCP Style") },
+                        singleLine = true,
+                    )
+                    OutlinedTextField(
+                        value = volume,
+                        onValueChange = { volume = it },
+                        label = { Text("Batch Volume (L)") },
+                        singleLine = true,
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val created = onCreateRecipe(name, style, volume.toDoubleOrNull() ?: 20.0)
+                        showNewDialog = false
+                        if (created) onBack() else onOpenPro()
+                    },
+                    modifier = Modifier.testTag("btn_confirm_new_recipe"),
+                ) {
+                    Text("Create")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNewDialog = false }) { Text("Cancel") }
+            },
+        )
+    }
+
+    if (showImportDialog) {
+        var xmlText by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showImportDialog = false },
+            title = { Text("Import BeerXML") },
+            text = {
+                OutlinedTextField(
+                    value = xmlText,
+                    onValueChange = { xmlText = it },
+                    label = { Text("Paste <RECIPES> BeerXML") },
+                    minLines = 4,
+                    maxLines = 8,
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        if (onImportBeerXml(xmlText)) {
+                            showImportDialog = false
+                            onBack()
+                        }
+                    },
+                ) {
+                    Text("Import")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showImportDialog = false }) { Text("Cancel") }
+            },
+        )
+    }
+}

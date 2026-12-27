@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">MashForge होमब्यू वॉटर लैब</string>
+    <string name="widget_description">वर्तमान मैश या उबाल चरण, लक्ष्य तापमान और अनुमानित pH प्रदर्शित करता है।</string>
+    <string name="notification_channel_name">ब्यू-डे स्टेप टाइमर</string>
+    <string name="notification_channel_desc">मैश रेस्ट और हॉप जोड़ने के लिए काउंटडाउन अलर्ट।</string>
+    <string name="shortcut_water_short">वॉटर लैब</string>
+    <string name="shortcut_water_long">वॉटर केमिस्ट्री और सॉल्ट सॉल्वर खोलें</string>
+    <string name="shortcut_abv_short">एबीवी लैब</string>
+    <string name="shortcut_abv_long">रिफ्रैक्टोमीटर एबीवी कैलकुलेटर खोलें</string>
+</resources>

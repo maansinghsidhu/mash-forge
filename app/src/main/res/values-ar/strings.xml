@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">مختبر مياه التخمير MashForge</string>
+    <string name="widget_description">يعرض مرحلة الهرس أو الغليان الحالية، درجة الحرارة المستهدفة، ودرجة الحموضة المتوقعة.</string>
+    <string name="notification_channel_name">مؤقت خطوات يوم التخمير</string>
+    <string name="notification_channel_desc">تنبيهات العد التنازلي لراحة الهرس وإضافة الجنجل.</string>
+    <string name="shortcut_water_short">مختبر المياه</string>
+    <string name="shortcut_water_long">فتح كيمياء المياه ومحلل الأملاح</string>
+    <string name="shortcut_abv_short">مختبر الكحول</string>
+    <string name="shortcut_abv_long">فتح حاسبة الكحول بالريفراكتوميتر</string>
+</resources>

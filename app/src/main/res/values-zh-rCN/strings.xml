@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">MashForge 酿造水实验室</string>
+    <string name="widget_description">显示当前糖化或煮沸阶段、目标温度和预计 pH 值。</string>
+    <string name="notification_channel_name">酿造日步骤计时器</string>
+    <string name="notification_channel_desc">糖化休止和酒花添加的倒计时警报。</string>
+    <string name="shortcut_water_short">水质实验室</string>
+    <string name="shortcut_water_long">打开水质化学与盐分求解器</string>
+    <string name="shortcut_abv_short">ABV 实验室</string>
+    <string name="shortcut_abv_long">打开折光仪 ABV 计算器</string>
+</resources>
