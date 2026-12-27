@@ -2,7 +2,6 @@ package com.northfield.mashforge.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -63,9 +62,6 @@ class MashForgeUiTest {
 
         composeRule.onNodeWithTag("btn_open_ai_scanner").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_run_sample_ai").assertIsDisplayed().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("ai_extraction_result").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithTag("ai_extraction_result").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_apply_ai_result").performClick()
     }

@@ -48,14 +48,16 @@ class WaterAndGrainAiService(private val context: Context) {
     suspend fun parseWaterOrGrainReport(
         rawText: String,
         imageBitmap: Bitmap? = null,
-    ): WaterAndGrainExtraction = withContext(Dispatchers.IO) {
+    ): WaterAndGrainExtraction {
         if (isFirebaseAvailable() && (rawText.isNotBlank() || imageBitmap != null)) {
-            val aiResult = runCatching { callGemini25Flash(rawText, imageBitmap) }.getOrNull()
+            val aiResult = withContext(Dispatchers.IO) {
+                runCatching { callGemini25Flash(rawText, imageBitmap) }.getOrNull()
+            }
             if (aiResult != null) {
-                return@withContext aiResult
+                return aiResult
             }
         }
-        parseDeterministicFallback(rawText, hasImage = imageBitmap != null)
+        return parseDeterministicFallback(rawText, hasImage = imageBitmap != null)
     }
 
     private suspend fun callGemini25Flash(
