@@ -33,8 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.mashforge.BuildConfig
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.billing.AppTier
 import com.northfield.mashforge.data.billing.EntitlementState
 import com.northfield.mashforge.data.cloud.CloudSyncState
@@ -62,13 +64,16 @@ fun SettingsSyncScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Lab Settings & Cloud Sync") },
+                title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier.testTag("btn_settings_back"),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
                     }
                 },
             )
@@ -92,7 +97,10 @@ fun SettingsSyncScreen(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text("Instrument Calibration", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.settings_calibration_heading),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -100,12 +108,15 @@ fun SettingsSyncScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                            Text("Metric Units (°C · L · kg · g)", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = stringResource(R.string.settings_metric_title),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
                             Text(
                                 text = if (preferences.useMetricUnits) {
-                                    "Active: Metric"
+                                    stringResource(R.string.settings_metric_active)
                                 } else {
-                                    "Active: Imperial (°F · gal · lb)"
+                                    stringResource(R.string.settings_imperial_active)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -124,9 +135,12 @@ fun SettingsSyncScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                            Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Optional wallpaper tinting (off preserves MashForge Copper palette).",
+                                text = stringResource(R.string.settings_dynamic_color_title),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            Text(
+                                text = stringResource(R.string.settings_dynamic_color_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -150,7 +164,10 @@ fun SettingsSyncScreen(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text("Optional Brew-House Cloud Sync", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.settings_cloud_sync_heading),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text(
                         text = cloudSync.statusMessage,
                         style = MaterialTheme.typography.bodySmall,
@@ -176,14 +193,19 @@ fun SettingsSyncScreen(
                                 enabled = !cloudSync.isBusy,
                                 modifier = Modifier.testTag("btn_google_signin"),
                             ) {
-                                Text("Sign In with Google")
+                                Text(stringResource(R.string.btn_google_signin))
                             }
                         } else {
                             OutlinedButton(
                                 onClick = onSignOut,
                                 modifier = Modifier.testTag("btn_google_signout"),
                             ) {
-                                Text("Sign Out (${cloudSync.signedInEmail ?: "User"})")
+                                Text(
+                                    stringResource(
+                                        R.string.btn_google_signout,
+                                        cloudSync.signedInEmail ?: stringResource(R.string.default_user_label),
+                                    ),
+                                )
                             }
                         }
 
@@ -198,7 +220,13 @@ fun SettingsSyncScreen(
                             enabled = !cloudSync.isBusy,
                             modifier = Modifier.testTag("btn_cloud_sync_now"),
                         ) {
-                            Text(if (entitlement.tier == AppTier.PRO) "Sync Recipes Now" else "Pro Cloud Sync")
+                            Text(
+                                if (entitlement.tier == AppTier.PRO) {
+                                    stringResource(R.string.btn_sync_now)
+                                } else {
+                                    stringResource(R.string.btn_pro_cloud_sync)
+                                },
+                            )
                         }
                     }
                 }
@@ -219,9 +247,12 @@ fun SettingsSyncScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                            Text("Debug Pro Preview Switch", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Test AI scanner, Firestore sync, and PDF export offline.",
+                                text = stringResource(R.string.debug_settings_pro_title),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            Text(
+                                text = stringResource(R.string.debug_settings_pro_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -247,7 +278,7 @@ fun SettingsSyncScreen(
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Privacy Policy & Offline Guarantee")
+                Text(stringResource(R.string.btn_privacy_policy))
             }
         }
     }

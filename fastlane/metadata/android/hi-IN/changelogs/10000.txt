@@ -1,1 +1,5 @@
-Initial public release of MashForge! Offline-first homebrew water chemistry, strike temperature calculator, and refractometer ABV workbench with zero ads.
+- पूर्ण हिंदी स्थानीयकरण और जल रसायन सूत्र समर्थन
+- पामर और मोशर RA गणना के साथ उन्नत जल सॉल्वर
+- जेमिनी 2.5 फ्लैश AI वॉटर रिपोर्ट स्कैनर
+- बहु-उपकरण फ़ायरस्टोर सिंक और PDF ब्रू-डे शीट निर्यात
+- बढ़ी हुई ऑफ़लाइन स्थिरता और UI पॉलिश

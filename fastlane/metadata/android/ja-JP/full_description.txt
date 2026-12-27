@@ -1,10 +1,10 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForgeは、クラフトビールの愛好家やプロシューマー向けに設計された、究極のオフラインファーストなホームブリュー水質化学、糖化温度、および屈折計ABV計算の専門ラボです。広告一切なし、アカウント登録の強制なし、そして触覚的なインストゥルメントUIを備えたMashForgeは、扱いにくいデスクトップソフトやサブスク制モバイルアプリに代わり、瞬時で高精度な醸造計算を提供します。
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+主な機能:
+- オールグレイン水質化学＆塩類ソルバー: パーマー＆モシャーの公式を使用して残余アルカリ度(RA)を計算し、モルトビールのロビボンド酸度からマッシュpHを予測し、カルシウム、マグネシウム、ナトリウム、塩化物、硫酸塩、重炭酸塩のイオンを調整します。
+- 塩類・酸の添加マトリックス: 石膏(CaSO4)、塩化カルシウム(CaCl2)、エプソム塩(MgSO4)、乳酸(88%)、リン酸を正確に投与し、バートン、ピルスナー、ミュンヘンのターゲットプロファイルに合わせます。
+- ストライク温度＆注入計算機: 熱容量補正を備えた正確なパーマー麦芽温度と水量計算。
+- ティンセスIBU＆モーリーSRM推計: ライブのホップ利用率とパイントグラスのカラーグラデーションプレビュー。
+- ショーン・テリル屈折計ABV計算機: 発酵後の屈折計Brix値に対する正確な3次多項式麦汁補正方程式により、アルコール干渉エラーなしで正確な最終比重(FG)とアルコール度数(ABV)を算出。
+- Glanceウィジェット＆ライブタイマー: ホーム画面用インタラクティブJetpack Glanceウィジェットと、マッシュレストやホップ添加のカウントダウン付きフォアグラウンド通知。
+- オプションのPro同期: セキュアなCloud Firestoreマルチデバイス醸造ログバックアップおよび、プロ醸造家向けFirebase AIロジック写真レシート・水質レポートパーサー。

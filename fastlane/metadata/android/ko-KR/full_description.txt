@@ -1,10 +1,10 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForge는 홈브루어와 프로슈머를 위해 제작된 최고의 오프라인 우선(offline-first) 홈브류 물 화학, 당화 온도 및 굴절계 ABV 계산 전문 연구소입니다. 광고나 강제 가입 벽 없이 촉각적인 인스트루먼트 UI를 제공하는 MashForge는 복잡한 데스크톱 소프트웨어와 구독형 모바일 앱을 대체하여 즉각적이고 고정밀한 브루잉 연산을 제공합니다.
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+핵심 기능:
+- 올그레인 물 화학 및 염류 솔버: Palmer & Mosher 공식을 사용해 잔류 알칼리도(RA)를 계산하고, 맥아의 Lovibond 산도로부터 매시 pH를 예측하며, 칼슘, 마그네슘, 나트륨, 염화물, 황산염 및 중탄산염 이온 비율을 맞춥니다.
+- 염 및 산 첨가 매트릭스: 석고(CaSO4), 염화칼슘(CaCl2), 엡솜염(MgSO4), 젖산(88%), 인산을 정확하게 투여하여 목표 Burton, Pilsen 또는 Munich 프로필을 달성합니다.
+- 스트라이크 온도 및 주입 계산기: 열용량 보정이 포함된 정밀한 Palmer 곡물 온도 및 물 용량 계산.
+- Tinseth IBU 및 Morey SRM 추정기: 실시간 홉 이용률 및 파인트 잔 색상 그라데이션 미리보기.
+- Sean Terrill 굴절계 ABV 계산기: 발효된 굴절계 Brix 값에 대한 정확한 3차 다항식 맥즙 보정 방정식을 적용하여 알코올 간섭 오류 없이 정확한 최종 비중(FG)과 알코올 도수(ABV)를 계산합니다.
+- Glance 위젯 및 라이브 타이머: 홈 화면 인터랙티브 Jetpack Glance 위젯 및 매시 레스트와 홉 투입 카운트다운이 포함된 포어그라운드 알림.
+- 선택적 Pro 동기화: 안전한 Cloud Firestore 멀티 디바이스 브루 로그 백업 및 프로 브루어를 위한 Firebase AI 로직 사진 영수증/수질 리포트 파서.

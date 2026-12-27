@@ -37,7 +37,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.billing.AppTier
 import com.northfield.mashforge.domain.model.BrewRecipe
 import com.northfield.mashforge.domain.model.WaterIonProfile
@@ -61,13 +63,16 @@ fun RecipesAndMatrixScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Recipes & Water Matrix") },
+                title = { Text(stringResource(R.string.recipes_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier.testTag("btn_recipes_back"),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
                     }
                 },
             )
@@ -90,13 +95,16 @@ fun RecipesAndMatrixScreen(
                     modifier = Modifier.testTag("btn_new_recipe"),
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null)
-                    Text(" New Batch", modifier = Modifier.padding(start = 4.dp))
+                    Text(
+                        text = stringResource(R.string.btn_new_batch),
+                        modifier = Modifier.padding(start = 4.dp),
+                    )
                 }
                 OutlinedButton(
                     onClick = { showImportDialog = true },
                     modifier = Modifier.testTag("btn_import_beerxml"),
                 ) {
-                    Text("Import BeerXML")
+                    Text(stringResource(R.string.btn_import_beerxml))
                 }
             }
 
@@ -146,7 +154,10 @@ fun RecipesAndMatrixScreen(
                             )
                         }
                         if (isSelected) {
-                            Icon(Icons.Filled.Check, contentDescription = "Active")
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = stringResource(R.string.cd_active_recipe),
+                            )
                         }
                     }
                 }
@@ -167,10 +178,13 @@ fun RecipesAndMatrixScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Water Profile Matrix", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = stringResource(R.string.water_matrix_title),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                         if (tier != AppTier.PRO) {
                             TextButton(onClick = onOpenPro) {
-                                Text("Pro Matrix")
+                                Text(stringResource(R.string.btn_pro_matrix))
                             }
                         }
                     }
@@ -195,7 +209,7 @@ fun RecipesAndMatrixScreen(
                         }
                     } else {
                         Text(
-                            text = "Compare all municipal and target profiles side-by-side in MashForge Pro.",
+                            text = stringResource(R.string.water_matrix_upsell),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -211,7 +225,7 @@ fun RecipesAndMatrixScreen(
         var volume by rememberSaveable { mutableStateOf("20.0") }
         AlertDialog(
             onDismissRequest = { showNewDialog = false },
-            title = { Text("Create New Batch") },
+            title = { Text(stringResource(R.string.dialog_new_batch_title)) },
             text = {
                 Column(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -220,20 +234,20 @@ fun RecipesAndMatrixScreen(
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("Batch Name") },
+                        label = { Text(stringResource(R.string.label_batch_name)) },
                         singleLine = true,
                         modifier = Modifier.testTag("input_new_recipe_name"),
                     )
                     OutlinedTextField(
                         value = style,
                         onValueChange = { style = it },
-                        label = { Text("BJCP Style") },
+                        label = { Text(stringResource(R.string.label_bjcp_style)) },
                         singleLine = true,
                     )
                     OutlinedTextField(
                         value = volume,
                         onValueChange = { volume = it },
-                        label = { Text("Batch Volume (L)") },
+                        label = { Text(stringResource(R.string.label_batch_volume_l)) },
                         singleLine = true,
                     )
                 }
@@ -247,11 +261,11 @@ fun RecipesAndMatrixScreen(
                     },
                     modifier = Modifier.testTag("btn_confirm_new_recipe"),
                 ) {
-                    Text("Create")
+                    Text(stringResource(R.string.btn_create))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showNewDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showNewDialog = false }) { Text(stringResource(R.string.btn_cancel)) }
             },
         )
     }
@@ -260,12 +274,12 @@ fun RecipesAndMatrixScreen(
         var xmlText by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showImportDialog = false },
-            title = { Text("Import BeerXML") },
+            title = { Text(stringResource(R.string.dialog_import_beerxml_title)) },
             text = {
                 OutlinedTextField(
                     value = xmlText,
                     onValueChange = { xmlText = it },
-                    label = { Text("Paste <RECIPES> BeerXML") },
+                    label = { Text(stringResource(R.string.label_paste_beerxml)) },
                     minLines = 4,
                     maxLines = 8,
                 )
@@ -279,11 +293,11 @@ fun RecipesAndMatrixScreen(
                         }
                     },
                 ) {
-                    Text("Import")
+                    Text(stringResource(R.string.btn_import))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showImportDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showImportDialog = false }) { Text(stringResource(R.string.btn_cancel)) }
             },
         )
     }

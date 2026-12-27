@@ -42,9 +42,11 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.domain.model.BoilColorSummary
 import com.northfield.mashforge.domain.model.SaltAndAcidPlan
 import com.northfield.mashforge.ui.theme.TabularMetricStyle
@@ -118,11 +120,12 @@ fun MashWaterVisualizerCanvas(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.width(88.dp),
                 ) {
+                    val beerColorCd = stringResource(R.string.canvas_beer_color_cd, boilSummary.moreySrm)
                     Canvas(
                         modifier = Modifier
                             .size(width = 76.dp, height = 104.dp)
                             .semantics {
-                                contentDescription = "Beer color preview ${boilSummary.moreySrm} SRM"
+                                contentDescription = beerColorCd
                             },
                     ) {
                         val w = size.width
@@ -176,12 +179,12 @@ fun MashWaterVisualizerCanvas(
                         )
                     }
                     Text(
-                        text = "${boilSummary.moreySrm} SRM",
+                        text = stringResource(R.string.canvas_srm_label, boilSummary.moreySrm),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "${boilSummary.totalIbu} IBU",
+                        text = stringResource(R.string.canvas_ibu_label, boilSummary.totalIbu),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -233,7 +236,7 @@ fun MashWaterVisualizerCanvas(
                     ) {
                         Column {
                             Text(
-                                text = "MASH pH",
+                                text = stringResource(R.string.canvas_mash_ph_heading),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -248,7 +251,7 @@ fun MashWaterVisualizerCanvas(
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = "SO₄:Cl RATIO",
+                                text = stringResource(R.string.canvas_so4_cl_heading),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -271,29 +274,30 @@ fun MashWaterVisualizerCanvas(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     Text(
-                        text = "Malty (Cl⁻)",
+                        text = stringResource(R.string.canvas_malty_endpoint),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary,
                     )
                     Text(
-                        text = "Sulfate / Chloride Spectrum",
+                        text = stringResource(R.string.canvas_spectrum_title),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Crisp (SO₄²⁻)",
+                        text = stringResource(R.string.canvas_crisp_endpoint),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
 
+                val sliderCd = stringResource(R.string.canvas_slider_cd)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)
                         .testTag("so4_cl_spectrum_slider")
                         .semantics {
-                            contentDescription = "Sulfate to chloride balance spectrum slider"
+                            contentDescription = sliderCd
                         }
                         .pointerInput(Unit) {
                             detectTapGestures { offset ->
@@ -367,19 +371,19 @@ fun MashWaterVisualizerCanvas(
                     FilterChip(
                         selected = targetBalance01 < 0.30,
                         onClick = { onBalanceChange(0.15) },
-                        label = { Text("Malty 1:2") },
+                        label = { Text(stringResource(R.string.chip_balance_malty)) },
                         modifier = Modifier.testTag("balance_malty"),
                     )
                     FilterChip(
                         selected = targetBalance01 in 0.35..0.62,
                         onClick = { onBalanceChange(0.48) },
-                        label = { Text("Balanced 1:1") },
+                        label = { Text(stringResource(R.string.chip_balance_balanced)) },
                         modifier = Modifier.testTag("balance_balanced"),
                     )
                     FilterChip(
                         selected = targetBalance01 > 0.68,
                         onClick = { onBalanceChange(0.84) },
-                        label = { Text("Crisp 3:1") },
+                        label = { Text(stringResource(R.string.chip_balance_crisp)) },
                         modifier = Modifier.testTag("balance_crisp"),
                     )
                 }

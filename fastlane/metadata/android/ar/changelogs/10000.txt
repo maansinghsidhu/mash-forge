@@ -1,1 +1,5 @@
-Initial public release of MashForge! Offline-first homebrew water chemistry, strike temperature calculator, and refractometer ABV workbench with zero ads.
+- تعريب كامل باللغة العربية ودعم صيغ كيمياء المياه
+- محلل مياه متقدم مع حسابات Palmer & Mosher RA
+- ماسح تقارير المياه بالذكاء الاصطناعي Gemini 2.5 Flash
+- مزامنة Firestore عبر أجهزة متعددة وتصدير ورقة يوم التخمير PDF
+- تحسين الاستقرار دون إنترنت وصقل واجهة المستخدم

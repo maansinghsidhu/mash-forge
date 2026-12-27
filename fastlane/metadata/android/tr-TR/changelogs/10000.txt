@@ -1,1 +1,5 @@
-Initial public release of MashForge! Offline-first homebrew water chemistry, strike temperature calculator, and refractometer ABV workbench with zero ads.
+- Tam Türkçe yerelleştirme ve su kimyası formül desteği
+- Palmer & Mosher RA hesaplamalı gelişmiş su çözücü
+- Gemini 2.5 Flash yapay zeka su raporu tarayıcısı
+- Çok cihazlı Firestore senkronizasyonu ve PDF Bira Günü sayfası dışa aktarımı
+- Geliştirilmiş çevrimdışı kararlılık ve arayüz cilası

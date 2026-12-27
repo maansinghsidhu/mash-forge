@@ -44,10 +44,12 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.billing.AppTier
 import com.northfield.mashforge.domain.engine.BrewChemistryEngine
 import com.northfield.mashforge.domain.model.WaterIonProfile
@@ -108,7 +110,7 @@ fun WaterLabStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Source Municipal Water",
+                        text = stringResource(R.string.water_source_heading),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )
@@ -116,7 +118,7 @@ fun WaterLabStep(
                         onClick = { showCustomWaterDialog = true },
                         modifier = Modifier.testTag("btn_edit_water_ions"),
                     ) {
-                        Text("Edit Ions")
+                        Text(stringResource(R.string.btn_edit_ions))
                     }
                 }
 
@@ -136,9 +138,15 @@ fun WaterLabStep(
 
                 val src = state.activeRecipe.sourceWater
                 Text(
-                    text = "Source (ppm): Ca ${src.calciumPpm.toInt()} · Mg ${src.magnesiumPpm.toInt()} · " +
-                        "Na ${src.sodiumPpm.toInt()} · Cl ${src.chloridePpm.toInt()} · " +
-                        "SO₄ ${src.sulfatePpm.toInt()} · HCO₃ ${src.bicarbonatePpm.toInt()}",
+                    text = stringResource(
+                        R.string.water_source_ppm_summary,
+                        src.calciumPpm.toInt(),
+                        src.magnesiumPpm.toInt(),
+                        src.sodiumPpm.toInt(),
+                        src.chloridePpm.toInt(),
+                        src.sulfatePpm.toInt(),
+                        src.bicarbonatePpm.toInt(),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -179,15 +187,15 @@ fun WaterLabStep(
                                 tint = MaterialTheme.colorScheme.secondary,
                             )
                             Text(
-                                text = "AI Water Report Scanner",
+                                text = stringResource(R.string.ai_scanner_title),
                                 style = MaterialTheme.typography.titleSmall,
                             )
                         }
                         Text(
                             text = if (state.entitlement.tier == AppTier.PRO) {
-                                "Extract Ca/Mg/Na/Cl/SO₄/HCO₃ from city PDFs, photos, or pasted text."
+                                stringResource(R.string.ai_scanner_desc_pro)
                             } else {
-                                "Pro: Parse municipal water reports & malt receipts via Gemini."
+                                stringResource(R.string.ai_scanner_desc_free)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -205,11 +213,11 @@ fun WaterLabStep(
                     ) {
                         val label =
                             if (state.entitlement.tier != AppTier.PRO) {
-                                "Pro"
+                                stringResource(R.string.btn_scanner_pro)
                             } else if (showAiScannerDialog) {
-                                "Hide"
+                                stringResource(R.string.btn_scanner_hide)
                             } else {
-                                "Scan"
+                                stringResource(R.string.btn_scanner_scan)
                             }
                         Text(label)
                     }
@@ -264,10 +272,16 @@ fun WaterLabStep(
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )
-                        Text("Mash Water Salt & Acid Solver", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = stringResource(R.string.water_solver_heading),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                     }
                     Text(
-                        text = "RA ${state.saltPlan.residualAlkalinityCaCo3} ppm",
+                        text = stringResource(
+                            R.string.water_ra_format,
+                            state.saltPlan.residualAlkalinityCaCo3.toString(),
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.secondary,
                     )
@@ -279,7 +293,10 @@ fun WaterLabStep(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Target Mash pH", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = stringResource(R.string.water_target_ph_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -306,7 +323,11 @@ fun WaterLabStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = if (state.activeRecipe.usePhosphoricAcid) "Acid: Phosphoric 10%" else "Acid: Lactic 88%",
+                        text = if (state.activeRecipe.usePhosphoricAcid) {
+                            stringResource(R.string.acid_phosphoric_10)
+                        } else {
+                            stringResource(R.string.acid_lactic_88)
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Switch(
@@ -338,18 +359,30 @@ fun WaterLabStep(
                         "${BrewChemistryEngine.gramsToOunces(state.saltPlan.epsomGrams)} oz"
                     }
 
-                    MetricPill("Gypsum (CaSO₄)", gypsumText, Modifier.testTag("metric_gypsum"))
-                    MetricPill("CaCl₂", cacl2Text, Modifier.testTag("metric_cacl2"))
-                    MetricPill("Epsom (MgSO₄)", epsomText, Modifier.testTag("metric_epsom"))
+                    MetricPill(
+                        stringResource(R.string.metric_gypsum),
+                        gypsumText,
+                        Modifier.testTag("metric_gypsum"),
+                    )
+                    MetricPill(
+                        stringResource(R.string.metric_cacl2),
+                        cacl2Text,
+                        Modifier.testTag("metric_cacl2"),
+                    )
+                    MetricPill(
+                        stringResource(R.string.metric_epsom),
+                        epsomText,
+                        Modifier.testTag("metric_epsom"),
+                    )
                     if (state.activeRecipe.usePhosphoricAcid) {
                         MetricPill(
-                            label = "Phosphoric 10%",
+                            label = stringResource(R.string.metric_phosphoric_10),
                             value = "${state.saltPlan.phosphoricAcid10Ml} mL",
                             modifier = Modifier.testTag("metric_acid"),
                         )
                     } else {
                         MetricPill(
-                            label = "Lactic 88%",
+                            label = stringResource(R.string.metric_lactic_88),
                             value = "${state.saltPlan.lacticAcid88Ml} mL",
                             modifier = Modifier.testTag("metric_acid"),
                         )
@@ -417,7 +450,7 @@ private fun EditWaterIonsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Source Water Ions (ppm)") },
+        title = { Text(stringResource(R.string.dialog_edit_water_title)) },
         text = {
             Column(
                 modifier = Modifier
@@ -428,7 +461,7 @@ private fun EditWaterIonsDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Profile Name") },
+                    label = { Text(stringResource(R.string.label_profile_name)) },
                     singleLine = true,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -444,12 +477,13 @@ private fun EditWaterIonsDialog(
             }
         },
         confirmButton = {
+            val defaultCustomName = stringResource(R.string.default_custom_water_name)
             Button(
                 onClick = {
                     onSave(
                         initial.copy(
                             id = "custom_${System.currentTimeMillis()}",
-                            name = name.trim().take(50).ifBlank { "Custom Water" },
+                            name = name.trim().take(50).ifBlank { defaultCustomName },
                             calciumPpm = ca.toDoubleOrNull()?.coerceIn(0.0, 600.0) ?: initial.calciumPpm,
                             magnesiumPpm = mg.toDoubleOrNull()?.coerceIn(0.0, 200.0) ?: initial.magnesiumPpm,
                             sodiumPpm = na.toDoubleOrNull()?.coerceIn(0.0, 300.0) ?: initial.sodiumPpm,
@@ -463,11 +497,11 @@ private fun EditWaterIonsDialog(
                     .semantics { testTagsAsResourceId = true }
                     .testTag("btn_save_water_ions"),
             ) {
-                Text("Apply")
+                Text(stringResource(R.string.btn_apply))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
         },
     )
 }
@@ -503,7 +537,7 @@ private fun AiWaterScannerPanel(
         OutlinedTextField(
             value = aiState.rawText,
             onValueChange = onInputChange,
-            label = { Text("Paste Water Report or Grain List") },
+            label = { Text(stringResource(R.string.label_paste_report)) },
             minLines = 2,
             maxLines = 4,
             modifier = Modifier
@@ -515,20 +549,20 @@ private fun AiWaterScannerPanel(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             OutlinedButton(onClick = onPickImage) {
-                Text("Pick Photo")
+                Text(stringResource(R.string.btn_pick_photo))
             }
             OutlinedButton(
                 onClick = onRunSample,
                 modifier = Modifier.testTag("btn_run_sample_ai"),
             ) {
-                Text("Sample Report")
+                Text(stringResource(R.string.btn_sample_report))
             }
             Button(
                 onClick = onRunParse,
                 enabled = !aiState.isParsing,
                 modifier = Modifier.testTag("btn_extract_ai"),
             ) {
-                Text("Extract")
+                Text(stringResource(R.string.btn_extract))
             }
         }
         if (aiState.isParsing) {
@@ -561,7 +595,7 @@ private fun AiWaterScannerPanel(
                         onClick = onApply,
                         modifier = Modifier.testTag("btn_apply_ai_result"),
                     ) {
-                        Text("Apply to Batch")
+                        Text(stringResource(R.string.btn_apply_to_batch))
                     }
                 }
             }

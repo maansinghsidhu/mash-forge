@@ -38,8 +38,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.billing.AppTier
 import com.northfield.mashforge.domain.model.HopUse
 import com.northfield.mashforge.ui.MashForgeUiState
@@ -71,20 +73,31 @@ fun BoilColorStep(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Tinseth Bitterness & Morey Color", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.boil_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     MetricPill(
-                        label = "Est OG",
+                        label = stringResource(R.string.metric_est_og),
                         value = "%.3f".format(state.boilSummary.estimatedOg),
                         modifier = Modifier.testTag("metric_est_og"),
                     )
-                    MetricPill("Tinseth IBU", "${state.boilSummary.totalIbu}", Modifier.testTag("metric_tinseth_ibu"))
-                    MetricPill("Morey SRM", "${state.boilSummary.moreySrm}", Modifier.testTag("metric_morey_srm"))
-                    MetricPill("EBC", "${state.boilSummary.ebc}")
+                    MetricPill(
+                        label = stringResource(R.string.metric_tinseth_ibu),
+                        value = "${state.boilSummary.totalIbu}",
+                        modifier = Modifier.testTag("metric_tinseth_ibu"),
+                    )
+                    MetricPill(
+                        label = stringResource(R.string.metric_morey_srm),
+                        value = "${state.boilSummary.moreySrm}",
+                        modifier = Modifier.testTag("metric_morey_srm"),
+                    )
+                    MetricPill(stringResource(R.string.metric_ebc), "${state.boilSummary.ebc}")
                 }
             }
         }
@@ -106,7 +119,10 @@ fun BoilColorStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Hop Schedule (${state.activeRecipe.hopSchedule.size})",
+                        text = stringResource(
+                            R.string.hop_schedule_heading,
+                            state.activeRecipe.hopSchedule.size,
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     OutlinedButton(
@@ -114,7 +130,10 @@ fun BoilColorStep(
                         modifier = Modifier.testTag("btn_add_hop"),
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = null)
-                        Text(" Add Hop")
+                        Text(
+                            text = stringResource(R.string.btn_add_hop),
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                 }
                 state.activeRecipe.hopSchedule.forEach { hop ->
@@ -133,7 +152,10 @@ fun BoilColorStep(
                             )
                         }
                         IconButton(onClick = { onRemoveHop(hop.id) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Remove ${hop.name}")
+                            Icon(
+                                imageVector = Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.cd_remove_item, hop.name),
+                            )
                         }
                     }
                 }
@@ -151,7 +173,10 @@ fun BoilColorStep(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Brew Sheet Export", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.brew_sheet_export_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -161,13 +186,16 @@ fun BoilColorStep(
                         modifier = Modifier.testTag("btn_export_csv"),
                     ) {
                         Icon(Icons.Filled.Share, contentDescription = null)
-                        Text(" CSV Report")
+                        Text(
+                            text = stringResource(R.string.btn_csv_report),
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                     OutlinedButton(
                         onClick = onExportBeerXml,
                         modifier = Modifier.testTag("btn_export_beerxml"),
                     ) {
-                        Text("BeerXML")
+                        Text(stringResource(R.string.btn_beerxml))
                     }
                     Button(
                         onClick = {
@@ -180,7 +208,14 @@ fun BoilColorStep(
                         modifier = Modifier.testTag("btn_export_pdf"),
                     ) {
                         Icon(Icons.Filled.PictureAsPdf, contentDescription = null)
-                        Text(if (state.entitlement.tier == AppTier.PRO) " PDF Sheet" else " Pro PDF")
+                        Text(
+                            text = if (state.entitlement.tier == AppTier.PRO) {
+                                stringResource(R.string.btn_pdf_sheet)
+                            } else {
+                                stringResource(R.string.btn_pro_pdf)
+                            },
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                 }
             }
@@ -212,7 +247,7 @@ private fun AddHopDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Hop Addition") },
+        title = { Text(stringResource(R.string.dialog_add_hop_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -221,14 +256,14 @@ private fun AddHopDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Hop Variety") },
+                    label = { Text(stringResource(R.string.label_hop_variety)) },
                     singleLine = true,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedTextField(
                         value = grams,
                         onValueChange = { grams = it },
-                        label = { Text("Weight (g)") },
+                        label = { Text(stringResource(R.string.label_weight_g)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
@@ -236,7 +271,7 @@ private fun AddHopDialog(
                     OutlinedTextField(
                         value = alpha,
                         onValueChange = { alpha = it },
-                        label = { Text("AA %") },
+                        label = { Text(stringResource(R.string.label_aa_percent)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
@@ -244,7 +279,7 @@ private fun AddHopDialog(
                     OutlinedTextField(
                         value = mins,
                         onValueChange = { mins = it },
-                        label = { Text("Min") },
+                        label = { Text(stringResource(R.string.label_minutes_short)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
@@ -273,11 +308,11 @@ private fun AddHopDialog(
                     )
                 },
             ) {
-                Text("Add")
+                Text(stringResource(R.string.btn_add))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
         },
     )
 }

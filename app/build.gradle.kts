@@ -95,6 +95,12 @@ android {
         includeInBundle = false
     }
 
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true

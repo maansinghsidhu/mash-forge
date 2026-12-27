@@ -1,10 +1,12 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForge adalah laboratorium kimia air, suhu strike, dan perhitungan ABV refraktometer rumahan profesional yang mengutamakan offline untuk pembuat bircraft, hobi all-grain, dan prosumer. Dirancang dengan nol iklan, nol dinding pendaftaran wajib, dan antarmuka instrumen taktil, MashForge menggantikan perangkat lunak desktop yang kaku dan aplikasi seluler berpembayaran langganan dengan matematika pembuatan bir instan berpresisi tinggi.
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+FITUR UTAMA:
+- Kimia Air All-Grain & Pemecah Garam: Hitung alkalinitas sisa (RA) menggunakan rumus Palmer & Mosher, prediksi pH maserasi dari keasaman Lovibond tagihan malt, dan seimbangkan ion kalsium, magnesium, natrium, klorida, sulfat, dan bikarbonat.
+- Matriks Penambahan Garam & Asam: Dosis akurat Gypsum (CaSO₄), Kalsium Klorida (CaCl₂), Garam Epsom (MgSO₄), Asam Laktat (88%), dan Asam Fosfat untuk mencapai profil target Burton, Pilsen, atau Munich.
+- Kalkulator Suhu Strike & Infusi: Perhitungan suhu biji Palmer yang tepat dan volume air dengan koreksi massa termal.
+- Perhitungan IBU Tinseth & SRM Morey: Perkiraan waktu didih hop dan spektrum warna malt secara real-time.
+- Koreksi ABV Refraktometer Sean Terrill: Atenuasi fermentasi akurat dan ABV akhir dari pembacaan Brix OG dan FG.
+- Pemindai Laporan Air AI didukung oleh Gemini 2.5 Flash: Ekstrak nilai ion secara instan dari PDF laporan air kota, foto, atau teks tempelan.
+- Sinkronisasi Cloud & Lembar Spesifikasi PDF: Sinkronisasi Firestore multi-perangkat dan ekspor PDF Hari Pembuatan bermerek.
+
+Sumber Terbuka & Mengutamakan Offline: Tanpa pelacak, tanpa iklan, laboratorium pembuatan bir 100% lokal dan andal.

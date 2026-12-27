@@ -1,10 +1,10 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForge ist das ultimative, 100 % offline fähige Profi-Labor für Heimbrau-Wasserchemie, Einmaischtemperatur und Refraktometer-ABV-Berechnung für Hobbybrauer und All-Grain-Enthusiasten. Entwickelt ohne Werbung, ohne Registrierungszwang und mit einer intuitiven Instrumenten-UI ersetzt MashForge klobige Desktop-Software und Abo-Apps durch sofortige, hochpräzise Braumathematik.
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+HAUPTMERKMALE:
+- All-Grain-Wasserchemie & Salzlöser: Berechnet die Restalkalität (RA) nach Palmer & Mosher, prognostiziert den Maische-pH-Wert aus der Lovibond-Säure des Malzes und gleicht Calcium-, Magnesium-, Natrium-, Chlorid-, Sulfat- und Bicarbonat-Ionen aus.
+- Salz- & Säure-Zugabematrix: Dosiert Gips (CaSO4), Calciumchlorid (CaCl2), Bittersalz (MgSO4), Milchsäure (88%) und Phosphorsäure präzise, um Zielprofile wie Burton, Pilsen oder München zu erreichen.
+- Einmaisch- & Infusionsrechner: Präzise Palmer-Malztemperatur- und Wasservolumenberechnungen mit thermischer Massenkorrektur.
+- Tinseth-IBU- & Morey-SRM-Schätzer: Live-Hopfenausnutzung und Pintglas-Farbgradienten-Vorschau.
+- Sean Terrill Refraktometer-ABV-Rechner: Exakte kubische Polynom-Würzekorrekturgleichung für vergorene Refraktometer-Brix-Messungen zur Bestimmung von Endvergärungsgrad (FG) und Alkoholgehalt (ABV) ohne Alkoholeinflussfehler.
+- Glance Widgets & Timer: Interaktive Jetpack Glance Startbildschirm-Widgets und Benachrichtigungen mit Countdowns für Maischerasten und Hopfengaben.
+- Optionales Pro-Sync: Sicheres Cloud Firestore Multi-Device Brauprotokoll-Backup und Firebase AI Logic Foto-/Wasserbericht-Parser für Profibrauer.

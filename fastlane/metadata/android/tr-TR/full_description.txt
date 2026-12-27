@@ -1,10 +1,12 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForge, zanaatkar bira üreticileri, tam tahıl (all-grain) meraklıları ve profesyoneller için tasarlanmış nihai çevrimdışı öncelikli profesyonel ev tipi bira su kimyası, püre sıcaklığı ve refraktometre ABV hesaplama laboratuvarıdır. Sıfır reklam, sıfır zorunlu kayıt duvarı ve dokunmatik enstrüman arayüzü ile tasarlanan MashForge; hantal masaüstü yazılımlarını ve abonelik kısıtlı mobil uygulamaları anında, yüksek hassasiyetli bira yapım matematiğiyle değiştirir.
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+TEMEL ÖZELLİKLER:
+- Tam Tahıl Su Kimyası ve Tuz Çözücü: Palmer ve Mosher formüllerini kullanarak artık alkaliniteyi (RA) hesaplayın, malt asitliğinden püre pH'ını tahmin edin; kalsiyum, magnezyum, sodyum, klorür, sülfat ve bikarbonat iyonlarını dengeleyin.
+- Tuz ve Asit Katkı Matrisi: Hedef Burton, Pilsen veya Münih profillerine ulaşmak için Alçıtaşı (CaSO₄), Kalsiyum Klorür (CaCl₂), İngiliz Tuzu (MgSO₄), Laktik Asit (%88) ve Fosforik Asit dozlarını hassas bir şekilde ayarlayın.
+- Püre Sıcaklığı ve İnfüzyon Hesaplayıcı: Isıl kütle düzeltmesi ile hassas tahıl sıcaklığı ve su hacmi hesaplamaları.
+- Tinseth IBU & Morey SRM Hesaplama: Gerçek zamanlı şerbetçiotu kaynama süresi ve malt renk spektrumu tahmini.
+- Sean Terrill Refraktometre ABV Düzeltmesi: OG ve FG Brix okumalarından hassas fermantasyon verimi ve son ABV.
+- Gemini 2.5 Flash Destekli Yapay Zeka Su Raporu Tarayıcısı: Şehir su raporu PDF'lerinden, fotoğraflardan veya yapıştırılan metinlerden iyon değerlerini anında çıkarın.
+- Bulut Senkronizasyonu ve PDF Spesifikasyon Sayfaları: Çok cihazlı Firestore senkronizasyonu ve markalı Bira Günü PDF dışa aktarımı.
+
+Açık Kaynak ve Çevrimdışı Öncelikli: İzleyici yok, reklam yok, %100 yerel ve güvenilir bira laboratuvarı.
