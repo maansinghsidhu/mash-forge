@@ -157,11 +157,14 @@ fun SettingsSyncScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.testTag("text_sync_status"),
                     )
-                    Text(
-                        text = "Tenant: ${BuildConfig.FIREBASE_TENANT_ID} · DB: ${BuildConfig.FIRESTORE_DATABASE_ID}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
+                    if (BuildConfig.DEBUG) {
+                        Text(
+                            text = "Tenant: ${BuildConfig.FIREBASE_TENANT_ID} · " +
+                                "DB: ${BuildConfig.FIRESTORE_DATABASE_ID}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary,
+                        )
+                    }
 
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

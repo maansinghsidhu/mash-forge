@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -34,7 +36,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,7 +64,7 @@ fun MashStrikeStep(
 ) {
     val context = LocalContext.current
     val isMetric = state.preferences.useMetricUnits
-    var showAddGrainDialog by remember { mutableStateOf(false) }
+    var showAddGrainDialog by rememberSaveable { mutableStateOf(false) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -189,8 +191,8 @@ fun MashStrikeStep(
         val currentStep = state.timerState.steps.getOrNull(state.timerState.activeStepIndex)
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -336,16 +338,19 @@ private fun AddGrainDialog(
     onDismiss: () -> Unit,
     onAdd: (String, Double, Double, GrainCategory) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var kg by remember { mutableStateOf("0.5") }
-    var lov by remember { mutableStateOf("40.0") }
-    var category by remember { mutableStateOf(GrainCategory.CRYSTAL_CARAMEL) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var kg by rememberSaveable { mutableStateOf("0.5") }
+    var lov by rememberSaveable { mutableStateOf("40.0") }
+    var category by rememberSaveable { mutableStateOf(GrainCategory.CRYSTAL_CARAMEL) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Add Fermentable") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },

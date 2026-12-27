@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.mashforge.MashForgeApplication
 import com.northfield.mashforge.data.billing.AppTier
@@ -107,7 +108,10 @@ data class MashForgeUiState(
     val exportedPreviewTitle: String? = null,
 )
 
-class MashForgeViewModel(application: Application) : AndroidViewModel(application) {
+class MashForgeViewModel(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle,
+) : AndroidViewModel(application) {
 
     private val app = application as MashForgeApplication
     private val repository = app.mashForgeRepository
@@ -116,7 +120,10 @@ class MashForgeViewModel(application: Application) : AndroidViewModel(applicatio
     private val aiService = app.aiService
     private val cloudSyncRepo = app.cloudSyncRepository
 
-    private val selectedStepFlow = MutableStateFlow(BrewLabStep.WATER)
+    private val initialStep =
+        BrewLabStep.entries.getOrNull(savedStateHandle.get<Int>(KEY_SELECTED_STEP) ?: 0)
+            ?: BrewLabStep.WATER
+    private val selectedStepFlow = MutableStateFlow(initialStep)
     private val refractometerFlow = MutableStateFlow(
         RefractometerReading(
             originalBrix = PresetData.starterRecipes.first().targetOriginalBrix,
@@ -238,11 +245,13 @@ class MashForgeViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun selectStep(step: BrewLabStep) {
         selectedStepFlow.value = step
+        savedStateHandle[KEY_SELECTED_STEP] = step.index
     }
 
     fun selectStepIndex(index: Int) {
         val step = BrewLabStep.entries.getOrNull(index) ?: BrewLabStep.WATER
         selectedStepFlow.value = step
+        savedStateHandle[KEY_SELECTED_STEP] = step.index
     }
 
     fun selectRecipe(recipeId: String) {
@@ -656,4 +665,8 @@ class MashForgeViewModel(application: Application) : AndroidViewModel(applicatio
         val banner: String?,
         val exportPreview: Pair<String, String>?,
     )
+
+    companion object {
+        private const val KEY_SELECTED_STEP = "selected_brew_lab_step"
+    }
 }

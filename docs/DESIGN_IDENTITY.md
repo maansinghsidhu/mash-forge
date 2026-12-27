@@ -5,13 +5,13 @@ MashForge is engineered as a **Tactile Instrument** for precision all-grain brew
 
 ## 2. Verified Color System (WCAG AA >= 4.5:1)
 - **Light Mode**:
-  - Background / Surface: `#FAF6F0` · Surface Container: `#F2EBE0` · Card: `#FFFFFF`
+  - Background / Surface: `#FAF6F0` · Surface Container Low: `#F4EDE3` · Surface Container: `#ECE3D6` · Card: `#FFFFFF`
   - Primary: `#A34818` (`onPrimary = #FFFFFF`, contrast **6.00:1**; `#A34818` on `#FAF6F0` contrast **5.58:1**)
   - Secondary: `#2A6B5D` (`onSecondary = #FFFFFF`, contrast **6.25:1**; `#2A6B5D` on `#FAF6F0` contrast **5.82:1**)
   - On Surface: `#1C1612` (contrast **15.8:1**) · On Surface Variant: `#574B42` (contrast **7.6:1**)
   - Error: `#B3261E` (`onError = #FFFFFF`, contrast **6.4:1**)
 - **Dark Mode**:
-  - Background / Surface: `#120F0C` · Surface Container: `#1D1712` · Card: `#251E17`
+  - Background / Surface: `#120F0C` · Surface Container Low: `#1C1712` · Surface Container: `#251E17` · Card: `#30271F`
   - Primary: `#EC8E5C` (`onPrimary = #240D03`, contrast **7.1:1**; `#EC8E5C` on `#120F0C` contrast **7.4:1**)
   - Primary Container: `#A34818` (`onPrimaryContainer = #FFFFFF`, contrast **6.00:1**)
   - Secondary: `#5AB8A3` (`onSecondary = #06211B`, contrast **7.8:1**; `#5AB8A3` on `#120F0C` contrast **8.1:1**)

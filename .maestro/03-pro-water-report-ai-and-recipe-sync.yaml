@@ -1,0 +1,57 @@
+appId: com.northfield.mashforge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "top_instrument_bar"
+- tapOn:
+    id: "btn_open_pro"
+- scrollUntilVisible:
+    element:
+      id: "toggle_debug_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "toggle_debug_pro_preview"
+- tapOn:
+    id: "btn_paywall_back"
+- assertVisible: "PRO"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_ai_scanner"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_ai_scanner"
+- scrollUntilVisible:
+    element:
+      id: "btn_run_sample_ai"
+    direction: DOWN
+- tapOn:
+    id: "btn_run_sample_ai"
+- scrollUntilVisible:
+    element:
+      id: "ai_extraction_result"
+    direction: DOWN
+- assertVisible:
+    id: "ai_extraction_result"
+- takeScreenshot: "04-pro-ai-water-scanner"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_ai_result"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_ai_result"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_settings"
+    direction: UP
+- tapOn:
+    id: "btn_open_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_cloud_sync_now"
+    direction: DOWN
+- tapOn:
+    id: "btn_cloud_sync_now"
+- assertVisible:
+    id: "text_sync_status"
+- takeScreenshot: "05-pro-cloud-sync"

@@ -32,7 +32,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,8 +55,8 @@ fun RecipesAndMatrixScreen(
     onOpenPro: () -> Unit,
     onBack: () -> Unit,
 ) {
-    var showNewDialog by remember { mutableStateOf(false) }
-    var showImportDialog by remember { mutableStateOf(false) }
+    var showNewDialog by rememberSaveable { mutableStateOf(false) }
+    var showImportDialog by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -138,7 +138,11 @@ fun RecipesAndMatrixScreen(
                                 text = "${recipe.styleName} · ${recipe.batchVolumeLiters} L · " +
                                     "Target pH ${recipe.targetMashPh}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
                             )
                         }
                         if (isSelected) {
@@ -202,14 +206,17 @@ fun RecipesAndMatrixScreen(
     }
 
     if (showNewDialog) {
-        var name by remember { mutableStateOf("") }
-        var style by remember { mutableStateOf("American IPA") }
-        var volume by remember { mutableStateOf("20.0") }
+        var name by rememberSaveable { mutableStateOf("") }
+        var style by rememberSaveable { mutableStateOf("American IPA") }
+        var volume by rememberSaveable { mutableStateOf("20.0") }
         AlertDialog(
             onDismissRequest = { showNewDialog = false },
             title = { Text("Create New Batch") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },

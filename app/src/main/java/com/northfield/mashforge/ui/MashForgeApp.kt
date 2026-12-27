@@ -41,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -74,7 +75,7 @@ private enum class LabDestination {
 @Composable
 fun MashForgeApp(viewModel: MashForgeViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var destination by remember { mutableStateOf(LabDestination.WORKBENCH) }
+    var destination by rememberSaveable { mutableStateOf(LabDestination.WORKBENCH) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state.bannerMessage) {
@@ -178,6 +179,7 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                                             Text(
                                                 text = "${step.index + 1}. ${step.shortLabel}",
                                                 maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
                                             )
                                         },
                                         modifier = Modifier.testTag("step_tab_${step.shortLabel.lowercase()}"),
@@ -368,6 +370,7 @@ private fun InstrumentHeaderBar(
                     Text(
                         text = if (isPro) "PRO" else "Go Pro",
                         style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1,
                         color = if (isPro) {
                             MaterialTheme.colorScheme.onSecondaryContainer
                         } else {

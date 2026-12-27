@@ -1,0 +1,36 @@
+appId: com.northfield.mashforge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "top_instrument_bar"
+- tapOn:
+    id: "step_tab_abv"
+- assertVisible:
+    id: "card_refractometer_lab"
+- tapOn:
+    id: "input_og_brix"
+- eraseText: 10
+- inputText: "14.5"
+- tapOn:
+    id: "input_fg_brix"
+- eraseText: 10
+- inputText: "6.2"
+- hideKeyboard
+- assertVisible:
+    id: "text_corrected_fg"
+- assertVisible:
+    id: "text_calculated_abv"
+- scrollUntilVisible:
+    element:
+      id: "btn_log_session"
+    direction: DOWN
+- tapOn:
+    id: "btn_log_session"
+- tapOn:
+    id: "btn_export_csv_gravity"
+- assertVisible:
+    id: "text_export_preview_body"
+- takeScreenshot: "03-refractometer-abv-export"
+- tapOn:
+    id: "btn_close_export_preview"

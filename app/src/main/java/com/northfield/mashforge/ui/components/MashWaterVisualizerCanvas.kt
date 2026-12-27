@@ -192,9 +192,10 @@ fun MashWaterVisualizerCanvas(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         IonRingGauge(
                             label = "Ca²⁺",
@@ -219,7 +220,7 @@ fun MashWaterVisualizerCanvas(
                         )
                     }
 
-                    Row(
+                    FlowRow(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
@@ -228,7 +229,7 @@ fun MashWaterVisualizerCanvas(
                             )
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Column {
                             Text(
@@ -264,9 +265,10 @@ fun MashWaterVisualizerCanvas(
 
             // Interactive Sulfate-to-Chloride Balance Spectrum Slider
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     Text(
                         text = "Malty (Cl⁻)",
