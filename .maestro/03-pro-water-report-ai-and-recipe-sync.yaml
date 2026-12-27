@@ -15,22 +15,28 @@ appId: com.northfield.mashforge
 - tapOn:
     id: "btn_paywall_back"
 - assertVisible: "PRO"
+- swipe:
+    start: "50%, 72%"
+    end: "50%, 34%"
 - scrollUntilVisible:
     element:
       id: "btn_open_ai_scanner"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "btn_open_ai_scanner"
 - scrollUntilVisible:
     element:
       id: "btn_run_sample_ai"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "btn_run_sample_ai"
 - scrollUntilVisible:
     element:
       id: "ai_extraction_result"
     direction: DOWN
+    centerElement: true
 - assertVisible:
     id: "ai_extraction_result"
 - takeScreenshot: "04-pro-ai-water-scanner"

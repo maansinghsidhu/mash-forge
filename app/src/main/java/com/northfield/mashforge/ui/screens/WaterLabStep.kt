@@ -40,9 +40,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.mashforge.data.billing.AppTier
@@ -397,6 +400,7 @@ fun MetricPill(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun EditWaterIonsDialog(
     initial: WaterIonProfile,
@@ -416,7 +420,9 @@ private fun EditWaterIonsDialog(
         title = { Text("Source Water Ions (ppm)") },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 OutlinedTextField(
@@ -453,7 +459,9 @@ private fun EditWaterIonsDialog(
                         ),
                     )
                 },
-                modifier = Modifier.testTag("btn_save_water_ions"),
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_save_water_ions"),
             ) {
                 Text("Apply")
             }

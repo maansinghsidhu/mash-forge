@@ -260,7 +260,8 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .verticalScroll(rememberScrollState()),
+                                .verticalScroll(rememberScrollState())
+                                .semantics { testTagsAsResourceId = true },
                         ) {
                             Text(
                                 text = state.exportedPreviewText.orEmpty(),
@@ -272,7 +273,9 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                     confirmButton = {
                         Button(
                             onClick = viewModel::dismissExportPreview,
-                            modifier = Modifier.testTag("btn_close_export_preview"),
+                            modifier = Modifier
+                                .semantics { testTagsAsResourceId = true }
+                                .testTag("btn_close_export_preview"),
                         ) {
                             Text("Done")
                         }
