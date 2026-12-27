@@ -43,7 +43,7 @@ class CloudSyncRepository(
     private fun tenantAuth(): FirebaseAuth? = runCatching {
         if (!isFirebaseReady()) return null
         FirebaseAuth.getInstance().apply {
-            tenantId = BuildConfig.FIREBASE_TENANT_ID
+            setTenantId(BuildConfig.FIREBASE_TENANT_ID)
         }
     }.getOrNull()
 

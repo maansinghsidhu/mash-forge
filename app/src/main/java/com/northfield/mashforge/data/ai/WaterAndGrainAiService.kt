@@ -62,7 +62,7 @@ class WaterAndGrainAiService(private val context: Context) {
         rawText: String,
         imageBitmap: Bitmap?,
     ): WaterAndGrainExtraction {
-        val responseSchema = Schema.obj(
+        val extractionSchema = Schema.obj(
             properties = mapOf(
                 "sourceName" to Schema.string("City or water report name"),
                 "calciumPpm" to Schema.double("Calcium Ca2+ in ppm", minimum = 0.0, maximum = 600.0),
@@ -92,7 +92,7 @@ class WaterAndGrainAiService(private val context: Context) {
             modelName = "gemini-2.5-flash",
             generationConfig = generationConfig {
                 responseMimeType = "application/json"
-                responseSchema = responseSchema
+                responseSchema = extractionSchema
                 temperature = 0.1f
             },
         )

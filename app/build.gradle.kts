@@ -99,6 +99,9 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all {
+                it.systemProperty("robolectric.dependency.repo.url", "https://repo1.maven.org/maven2")
+            }
         }
     }
 

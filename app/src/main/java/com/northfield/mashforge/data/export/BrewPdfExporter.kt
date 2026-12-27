@@ -107,7 +107,9 @@ object BrewPdfExporter {
         canvas.drawText("HOP SCHEDULE (${recipe.hopSchedule.size})", 36f, y, sectionPaint)
         y += 18f
         recipe.hopSchedule.take(10).forEach { h ->
-            val hopLine = "- ${h.name}: ${h.weightGrams} g (${h.alphaAcidPercent}% AA) @ ${h.boilMinutes}m [${h.use.name}]"
+            val hopLine =
+                "- ${h.name}: ${h.weightGrams} g (${h.alphaAcidPercent}% AA) " +
+                    "@ ${h.boilMinutes}m [${h.use.name}]"
             canvas.drawText(hopLine, 36f, y, bodyPaint)
             y += 15f
         }
