@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -74,7 +76,7 @@ private enum class LabDestination {
 @Composable
 fun MashForgeApp(viewModel: MashForgeViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var destination by remember { mutableStateOf(LabDestination.WORKBENCH) }
+    var destination by rememberSaveable { mutableStateOf(LabDestination.WORKBENCH) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state.bannerMessage) {
@@ -178,6 +180,7 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                                             Text(
                                                 text = "${step.index + 1}. ${step.shortLabel}",
                                                 maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
                                             )
                                         },
                                         modifier = Modifier.testTag("step_tab_${step.shortLabel.lowercase()}"),
@@ -258,7 +261,8 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .verticalScroll(rememberScrollState()),
+                                .verticalScroll(rememberScrollState())
+                                .semantics { testTagsAsResourceId = true },
                         ) {
                             Text(
                                 text = state.exportedPreviewText.orEmpty(),
@@ -270,7 +274,9 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                     confirmButton = {
                         Button(
                             onClick = viewModel::dismissExportPreview,
-                            modifier = Modifier.testTag("btn_close_export_preview"),
+                            modifier = Modifier
+                                .semantics { testTagsAsResourceId = true }
+                                .testTag("btn_close_export_preview"),
                         ) {
                             Text("Done")
                         }
@@ -300,6 +306,7 @@ private fun InstrumentHeaderBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .statusBarsPadding()
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -368,6 +375,7 @@ private fun InstrumentHeaderBar(
                     Text(
                         text = if (isPro) "PRO" else "Go Pro",
                         style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1,
                         color = if (isPro) {
                             MaterialTheme.colorScheme.onSecondaryContainer
                         } else {

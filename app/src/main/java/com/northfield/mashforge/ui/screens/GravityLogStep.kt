@@ -24,7 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,18 +43,20 @@ fun GravityLogStep(
     onDeleteSession: (String) -> Unit,
     onExportCsv: () -> Unit,
 ) {
-    var ogBrixText by remember(state.activeRecipe.id) {
+    var ogBrixText by rememberSaveable(state.activeRecipe.id) {
         mutableStateOf(state.refractometerReading.originalBrix.toString())
     }
-    var fgBrixText by remember(state.activeRecipe.id) {
+    var fgBrixText by rememberSaveable(state.activeRecipe.id) {
         mutableStateOf(state.refractometerReading.finalBrix.toString())
     }
-    var wcfText by remember(state.activeRecipe.id) {
+    var wcfText by rememberSaveable(state.activeRecipe.id) {
         mutableStateOf(state.refractometerReading.wortCorrectionFactor.toString())
     }
-    var hydroSgText by remember { mutableStateOf(state.refractometerReading.rawHydrometerSg.toString()) }
-    var hydroTempText by remember { mutableStateOf(state.refractometerReading.sampleHydrometerTempC.toString()) }
-    var notesText by remember { mutableStateOf("") }
+    var hydroSgText by rememberSaveable { mutableStateOf(state.refractometerReading.rawHydrometerSg.toString()) }
+    var hydroTempText by rememberSaveable {
+        mutableStateOf(state.refractometerReading.sampleHydrometerTempC.toString())
+    }
+    var notesText by rememberSaveable { mutableStateOf("") }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Sean Terrill Fermented Refractometer Correction Card

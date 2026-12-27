@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -30,7 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,7 +57,7 @@ fun BoilColorStep(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
-    var showAddHopDialog by remember { mutableStateOf(false) }
+    var showAddHopDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Tinseth IBU & Morey SRM Card
@@ -202,17 +204,20 @@ private fun AddHopDialog(
     onDismiss: () -> Unit,
     onAdd: (String, Double, Double, Int, HopUse) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var grams by remember { mutableStateOf("28.0") }
-    var alpha by remember { mutableStateOf("11.0") }
-    var mins by remember { mutableStateOf("15") }
-    var use by remember { mutableStateOf(HopUse.BOIL) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var grams by rememberSaveable { mutableStateOf("28.0") }
+    var alpha by rememberSaveable { mutableStateOf("11.0") }
+    var mins by rememberSaveable { mutableStateOf("15") }
+    var use by rememberSaveable { mutableStateOf(HopUse.BOIL) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Add Hop Addition") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },

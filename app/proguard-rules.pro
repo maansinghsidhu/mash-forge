@@ -16,7 +16,9 @@
 }
 
 # Room
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase {
+    void <init>();
+}
 -keep @androidx.room.Entity class *
 -dontwarn androidx.room.paging.**
 
@@ -30,5 +32,12 @@
 -dontwarn com.google.android.gms.**
 
 # Jetpack Glance
--keep class * extends androidx.glance.appwidget.GlanceAppWidget
--keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget {
+    <init>();
+}
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver {
+    <init>();
+}
+-keep class * implements androidx.glance.appwidget.action.ActionCallback {
+    <init>();
+}

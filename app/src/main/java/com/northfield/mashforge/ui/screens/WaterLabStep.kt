@@ -15,8 +15,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Science
@@ -35,12 +37,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.mashforge.data.billing.AppTier
@@ -64,8 +69,8 @@ fun WaterLabStep(
     onOpenPro: () -> Unit,
 ) {
     val context = LocalContext.current
-    var showCustomWaterDialog by remember { mutableStateOf(false) }
-    var showAiScannerDialog by remember { mutableStateOf(false) }
+    var showCustomWaterDialog by rememberSaveable { mutableStateOf(false) }
+    var showAiScannerDialog by rememberSaveable { mutableStateOf(false) }
     val isMetric = state.preferences.useMetricUnits
 
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -102,7 +107,11 @@ fun WaterLabStep(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Source Municipal Water", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Source Municipal Water",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
+                    )
                     TextButton(
                         onClick = { showCustomWaterDialog = true },
                         modifier = Modifier.testTag("btn_edit_water_ions"),
@@ -391,25 +400,31 @@ fun MetricPill(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun EditWaterIonsDialog(
     initial: WaterIonProfile,
     onDismiss: () -> Unit,
     onSave: (WaterIonProfile) -> Unit,
 ) {
-    var name by remember { mutableStateOf(initial.name) }
-    var ca by remember { mutableStateOf(initial.calciumPpm.toString()) }
-    var mg by remember { mutableStateOf(initial.magnesiumPpm.toString()) }
-    var na by remember { mutableStateOf(initial.sodiumPpm.toString()) }
-    var cl by remember { mutableStateOf(initial.chloridePpm.toString()) }
-    var so4 by remember { mutableStateOf(initial.sulfatePpm.toString()) }
-    var hco3 by remember { mutableStateOf(initial.bicarbonatePpm.toString()) }
+    var name by rememberSaveable { mutableStateOf(initial.name) }
+    var ca by rememberSaveable { mutableStateOf(initial.calciumPpm.toString()) }
+    var mg by rememberSaveable { mutableStateOf(initial.magnesiumPpm.toString()) }
+    var na by rememberSaveable { mutableStateOf(initial.sodiumPpm.toString()) }
+    var cl by rememberSaveable { mutableStateOf(initial.chloridePpm.toString()) }
+    var so4 by rememberSaveable { mutableStateOf(initial.sulfatePpm.toString()) }
+    var hco3 by rememberSaveable { mutableStateOf(initial.bicarbonatePpm.toString()) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Source Water Ions (ppm)") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .semantics { testTagsAsResourceId = true },
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -444,7 +459,9 @@ private fun EditWaterIonsDialog(
                         ),
                     )
                 },
-                modifier = Modifier.testTag("btn_save_water_ions"),
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_save_water_ions"),
             ) {
                 Text("Apply")
             }

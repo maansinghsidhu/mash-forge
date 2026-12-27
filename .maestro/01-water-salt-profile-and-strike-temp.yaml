@@ -1,0 +1,28 @@
+appId: com.northfield.mashforge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "top_instrument_bar"
+- assertVisible:
+    id: "signature_water_srm_canvas"
+- tapOn:
+    id: "balance_crisp"
+- assertVisible:
+    id: "text_so4_cl_ratio"
+- scrollUntilVisible:
+    element:
+      id: "card_salt_additions"
+    direction: DOWN
+- takeScreenshot: "01-water-chemistry-lab"
+- scrollUntilVisible:
+    element:
+      id: "step_tab_mash"
+    direction: UP
+- tapOn:
+    id: "step_tab_mash"
+- assertVisible:
+    id: "card_strike_infusion"
+- assertVisible:
+    id: "text_strike_temp"
+- takeScreenshot: "02-mash-strike-infusion"
