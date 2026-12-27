@@ -528,14 +528,10 @@ class MashForgeViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             repository.saveWaterProfile(newWater)
             updateActiveRecipe { recipe ->
+                val updatedGrains = extracted.extractedGrains.ifEmpty { recipe.grainBill }
                 recipe.copy(
                     sourceWater = newWater,
-                    grainBill =
-                        if (extracted.extractedGrains.isNotEmpty()) {
-                            extracted.extractedGrains
-                        } else {
-                            recipe.grainBill
-                        },
+                    grainBill = updatedGrains,
                 )
             }
             bannerFlow.value = "Applied ${newWater.name} (${extracted.providerLabel})"

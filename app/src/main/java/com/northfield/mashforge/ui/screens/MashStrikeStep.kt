@@ -244,9 +244,10 @@ fun MashStrikeStep(
                         },
                         modifier = Modifier.testTag("btn_start_brew_timer"),
                     ) {
+                        val timerIcon =
+                            if (state.timerState.isRunning) Icons.Filled.Pause else Icons.Filled.PlayArrow
                         Icon(
-                            imageVector =
-                                if (state.timerState.isRunning) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            imageVector = timerIcon,
                             contentDescription = null,
                         )
                         Text(
