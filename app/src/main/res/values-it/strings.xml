@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">Laboratorio Acqua MashForge</string>
+    <string name="widget_description">Mostra la fase di ammostamento o bollitura attuale, la temperatura target e il pH previsto.</string>
+    <string name="notification_channel_name">Timer Giorno di Cotta</string>
+    <string name="notification_channel_desc">Avvisi di conto alla rovescia per sosta di ammostamento e aggiunta luppolo.</string>
+    <string name="shortcut_water_short">Lab Acqua</string>
+    <string name="shortcut_water_long">Apri Chimica dell\'Acqua e Solutore Sali</string>
+    <string name="shortcut_abv_short">Lab ABV</string>
+    <string name="shortcut_abv_long">Apri Calcolatore ABV Rifrattometro</string>
+</resources>

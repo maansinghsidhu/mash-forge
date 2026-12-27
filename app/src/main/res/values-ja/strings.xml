@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">MashForge ビール醸造ラボ</string>
+    <string name="widget_description">現在の糖化または沸騰の段階、目標温度、予測pHを表示します。</string>
+    <string name="notification_channel_name">ブリューデイ ステップ タイマー</string>
+    <string name="notification_channel_desc">糖化休止とホップ投入のカウントダウンアラート。</string>
+    <string name="shortcut_water_short">水質ラボ</string>
+    <string name="shortcut_water_long">水質化学および塩分ソルバーを開く</string>
+    <string name="shortcut_abv_short">ABVラボ</string>
+    <string name="shortcut_abv_long">屈折計ABV計算機を開く</string>
+</resources>

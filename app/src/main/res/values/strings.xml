@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">MashForge Brew Step</string>
+    <string name="widget_description">Shows current mash or boil step, target temperature, and predicted mash pH.</string>
+    <string name="notification_channel_name">Brew-Day Step Timer</string>
+    <string name="notification_channel_desc">Active mash rest and hop addition countdown alerts.</string>
+    <string name="shortcut_water_short">Water Lab</string>
+    <string name="shortcut_water_long">Open Water Chemistry &amp; Salt Solver</string>
+    <string name="shortcut_abv_short">ABV Lab</string>
+    <string name="shortcut_abv_long">Open Refractometer ABV Calculator</string>
+</resources>

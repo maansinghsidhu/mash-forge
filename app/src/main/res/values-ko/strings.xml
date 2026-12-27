@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">MashForge 양조 용수 연구소</string>
+    <string name="widget_description">현재 당화 또는 끓이기 단계, 목표 온도 및 예상 pH를 표시합니다.</string>
+    <string name="notification_channel_name">양조일 단계 타이머</string>
+    <string name="notification_channel_desc">당화 휴지 및 홉 투입 카운tdown 알림.</string>
+    <string name="shortcut_water_short">수질 연구소</string>
+    <string name="shortcut_water_long">물 화학 및 염류 솔버 열기</string>
+    <string name="shortcut_abv_short">ABV 연구소</string>
+    <string name="shortcut_abv_long">굴절계 ABV 계산기 열기</string>
+</resources>

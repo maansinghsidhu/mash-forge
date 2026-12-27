@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MashForge</string>
+    <string name="widget_label">Laboratorio de Maceración MashForge</string>
+    <string name="widget_description">Muestra la etapa actual de maceración o ebullición, la temperatura objetivo y el pH predicho.</string>
+    <string name="notification_channel_name">Temporizador del Día de Elaboración</string>
+    <string name="notification_channel_desc">Alertas de cuenta regresiva para el descanso de maceración y adición de lúpulo.</string>
+    <string name="shortcut_water_short">Laboratorio de Agua</string>
+    <string name="shortcut_water_long">Abrir Química del Agua y Solucionador de Sales</string>
+    <string name="shortcut_abv_short">Laboratorio de ABV</string>
+    <string name="shortcut_abv_long">Abrir Calculadora de ABV por Refractómetro</string>
+</resources>
