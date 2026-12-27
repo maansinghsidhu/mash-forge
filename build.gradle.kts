@@ -24,7 +24,6 @@ subprojects {
                     "ktlint_standard_function-expression-body" to "disabled",
                     "ktlint_standard_binary-expression-wrapping" to "disabled",
                     "ktlint_standard_chain-method-continuation" to "disabled",
-                    "ktlint_standard_wrapping" to "disabled",
                     "ktlint_standard_argument-list-wrapping" to "disabled",
                     "ktlint_standard_function-signature" to "disabled",
                 ),

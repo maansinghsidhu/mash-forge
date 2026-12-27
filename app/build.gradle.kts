@@ -100,6 +100,7 @@ android {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
             all {
+                it.maxHeapSize = "2048m"
                 it.systemProperty("robolectric.dependency.repo.url", "https://repo1.maven.org/maven2")
             }
         }
