@@ -10,11 +10,11 @@ import com.northfield.mashforge.domain.model.MashInfusionResult
 import com.northfield.mashforge.domain.model.RefractometerResult
 import com.northfield.mashforge.domain.model.SaltAndAcidPlan
 import com.northfield.mashforge.domain.model.WaterIonProfile
+import org.w3c.dom.Element
+import org.xml.sax.InputSource
 import java.io.StringReader
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
-import org.w3c.dom.Element
-import org.xml.sax.InputSource
 
 object ExportFormatter {
 

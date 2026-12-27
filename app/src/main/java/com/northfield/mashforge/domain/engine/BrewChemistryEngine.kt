@@ -66,9 +66,9 @@ object BrewChemistryEngine {
         val safeMashWater = mashWaterLiters.coerceAtLeast(1.0)
         val totalGrainKg = grains.sumOf { it.weightKg.coerceAtLeast(0.0) }.coerceAtLeast(0.5)
         val baseAlkalinity = alkalinityAsCaCo3(resultingWater.bicarbonatePpm)
-        val acidNeutralizationPpm =
-            (lacticAcid88Ml.coerceAtLeast(0.0) * LACTIC_88_CACO3_MG_PER_ML +
-                phosphoricAcid10Ml.coerceAtLeast(0.0) * PHOSPHORIC_10_CACO3_MG_PER_ML) / safeMashWater
+        val lacticEq = lacticAcid88Ml.coerceAtLeast(0.0) * LACTIC_88_CACO3_MG_PER_ML
+        val phosEq = phosphoricAcid10Ml.coerceAtLeast(0.0) * PHOSPHORIC_10_CACO3_MG_PER_ML
+        val acidNeutralizationPpm = (lacticEq + phosEq) / safeMashWater
         val effectiveAlkalinity = baseAlkalinity - acidNeutralizationPpm
         val ra = residualAlkalinityCaCo3(
             alkalinityCaCo3 = effectiveAlkalinity,
@@ -253,14 +253,14 @@ object BrewChemistryEngine {
                 HopUse.WHIRLPOOL -> {
                     val timeFactor = (1.0 - exp(-0.04 * hop.boilMinutes.coerceIn(1, 30))) / 4.15
                     val utilization = bignessFactor * timeFactor * 0.25
-                    (hop.weightGrams.coerceAtLeast(0.0) * (hop.alphaAcidPercent.coerceAtLeast(0.0) / 100.0) *
-                        utilization * 1000.0) / safeBatchLiters
+                    val aaFraction = hop.alphaAcidPercent.coerceAtLeast(0.0) / 100.0
+                    (hop.weightGrams.coerceAtLeast(0.0) * aaFraction * utilization * 1000.0) / safeBatchLiters
                 }
                 HopUse.BOIL -> {
                     val timeFactor = (1.0 - exp(-0.04 * hop.boilMinutes.coerceIn(0, 120))) / 4.15
                     val utilization = bignessFactor * timeFactor
-                    (hop.weightGrams.coerceAtLeast(0.0) * (hop.alphaAcidPercent.coerceAtLeast(0.0) / 100.0) *
-                        utilization * 1000.0) / safeBatchLiters
+                    val aaFraction = hop.alphaAcidPercent.coerceAtLeast(0.0) / 100.0
+                    (hop.weightGrams.coerceAtLeast(0.0) * aaFraction * utilization * 1000.0) / safeBatchLiters
                 }
             }
         }
