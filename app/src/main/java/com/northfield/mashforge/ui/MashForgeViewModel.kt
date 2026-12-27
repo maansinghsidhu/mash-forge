@@ -303,7 +303,11 @@ class MashForgeViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun removeGrain(grainId: String) {
         updateActiveRecipe { recipe ->
-            if (recipe.grainBill.size <= 1) recipe else recipe.copy(grainBill = recipe.grainBill.filterNot { it.id == grainId })
+            if (recipe.grainBill.size <= 1) {
+                recipe
+            } else {
+                recipe.copy(grainBill = recipe.grainBill.filterNot { it.id == grainId })
+            }
         }
     }
 
@@ -526,7 +530,12 @@ class MashForgeViewModel(application: Application) : AndroidViewModel(applicatio
             updateActiveRecipe { recipe ->
                 recipe.copy(
                     sourceWater = newWater,
-                    grainBill = if (extracted.extractedGrains.isNotEmpty()) extracted.extractedGrains else recipe.grainBill,
+                    grainBill =
+                        if (extracted.extractedGrains.isNotEmpty()) {
+                            extracted.extractedGrains
+                        } else {
+                            recipe.grainBill
+                        },
                 )
             }
             bannerFlow.value = "Applied ${newWater.name} (${extracted.providerLabel})"

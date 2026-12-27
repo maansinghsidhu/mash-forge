@@ -203,8 +203,9 @@ fun MashStrikeStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
+                        val totalSteps = state.timerState.steps.size.coerceAtLeast(1)
                         Text(
-                            text = "BREW STEP ${state.timerState.activeStepIndex + 1}/${state.timerState.steps.size.coerceAtLeast(1)}",
+                            text = "BREW STEP ${state.timerState.activeStepIndex + 1}/$totalSteps",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -244,7 +245,8 @@ fun MashStrikeStep(
                         modifier = Modifier.testTag("btn_start_brew_timer"),
                     ) {
                         Icon(
-                            imageVector = if (state.timerState.isRunning) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            imageVector =
+                                if (state.timerState.isRunning) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                             contentDescription = null,
                         )
                         Text(
@@ -278,7 +280,10 @@ fun MashStrikeStep(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Grain Bill (${state.activeRecipe.grainBill.size})", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Grain Bill (${state.activeRecipe.grainBill.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     OutlinedButton(
                         onClick = { showAddGrainDialog = true },
                         modifier = Modifier.testTag("btn_add_grain"),

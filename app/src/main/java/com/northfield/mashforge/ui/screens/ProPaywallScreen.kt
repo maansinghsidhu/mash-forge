@@ -102,7 +102,8 @@ fun ProPaywallScreen(
                         )
                     }
                     Text(
-                        text = "Unlock AI water-report & grain-bill scanning, multi-device Firestore sync, branded PDF spec sheets, and unlimited saved recipes.",
+                        text = "Unlock AI water-report & grain-bill scanning, multi-device Firestore sync, " +
+                            "branded PDF spec sheets, and unlimited saved recipes.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -116,7 +117,8 @@ fun ProPaywallScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        text = "Your Google Play purchase is pending confirmation. Pro unlocks automatically once confirmed.",
+                        text = "Your Google Play purchase is pending confirmation. " +
+                            "Pro unlocks automatically once confirmed.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(12.dp),

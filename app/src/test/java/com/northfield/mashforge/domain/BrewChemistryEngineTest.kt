@@ -125,7 +125,10 @@ class BrewChemistryEngineTest {
         val res = BrewChemistryEngine.computeRefractometerAbv(reading)
 
         assertTrue("Expected OG ~1.052, got ${res.originalGravitySg}", res.originalGravitySg in 1.049..1.055)
-        assertTrue("Expected corrected FG ~1.011, got ${res.correctedFinalGravitySg}", res.correctedFinalGravitySg in 1.007..1.015)
+        assertTrue(
+            "Expected corrected FG ~1.011, got ${res.correctedFinalGravitySg}",
+            res.correctedFinalGravitySg in 1.007..1.015,
+        )
         assertTrue("Expected ABV ~5.3%, got ${res.abvPercent}", res.abvPercent in 4.8..6.0)
         assertTrue("Warmer hydrometer sample must adjust SG upward", res.tempCorrectedHydrometerSg > 1.011)
     }

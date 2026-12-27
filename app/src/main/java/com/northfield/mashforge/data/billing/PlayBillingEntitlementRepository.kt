@@ -112,8 +112,9 @@ class PlayBillingEntitlementRepository(
                 _state.value = _state.value.copy(statusMessage = "Purchase canceled.")
             }
             else -> {
+                val msg = billingResult.debugMessage.ifBlank { "Error ${billingResult.responseCode}" }
                 _state.value = _state.value.copy(
-                    statusMessage = "Billing update: ${billingResult.debugMessage.ifBlank { "Error ${billingResult.responseCode}" }}",
+                    statusMessage = "Billing update: $msg",
                 )
             }
         }

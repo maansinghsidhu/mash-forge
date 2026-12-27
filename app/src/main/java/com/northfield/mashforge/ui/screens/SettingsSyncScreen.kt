@@ -102,7 +102,11 @@ fun SettingsSyncScreen(
                         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                             Text("Metric Units (°C · L · kg · g)", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = if (preferences.useMetricUnits) "Active: Metric" else "Active: Imperial (°F · gal · lb)",
+                                text = if (preferences.useMetricUnits) {
+                                    "Active: Metric"
+                                } else {
+                                    "Active: Imperial (°F · gal · lb)"
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -230,9 +234,11 @@ fun SettingsSyncScreen(
 
             OutlinedButton(
                 onClick = {
+                    val privacyUrl =
+                        "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#mash-forge"
                     val intent = Intent(
                         Intent.ACTION_VIEW,
-                        Uri.parse("https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#mash-forge"),
+                        Uri.parse(privacyUrl),
                     )
                     runCatching { context.startActivity(intent) }
                 },

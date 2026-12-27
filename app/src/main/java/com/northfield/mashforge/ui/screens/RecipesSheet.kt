@@ -135,7 +135,8 @@ fun RecipesAndMatrixScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(recipe.name, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                text = "${recipe.styleName} · ${recipe.batchVolumeLiters} L · Target pH ${recipe.targetMashPh}",
+                                text = "${recipe.styleName} · ${recipe.batchVolumeLiters} L · " +
+                                    "Target pH ${recipe.targetMashPh}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -175,9 +176,14 @@ fun RecipesAndMatrixScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text(wp.name, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                                 Text(
-                                    text = "Ca ${wp.calciumPpm.toInt()} · SO₄ ${wp.sulfatePpm.toInt()} · Cl ${wp.chloridePpm.toInt()}",
+                                    text = wp.name,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text = "Ca ${wp.calciumPpm.toInt()} · SO₄ ${wp.sulfatePpm.toInt()} · " +
+                                        "Cl ${wp.chloridePpm.toInt()}",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.secondary,
                                 )

@@ -27,24 +27,26 @@ android {
     }
 
     val keystorePropertiesFile = rootProject.file("keystore.properties")
-    val keystoreProps = Properties().apply {
-        if (keystorePropertiesFile.exists()) {
-            keystorePropertiesFile.inputStream().use(::load)
+    val keystoreProps =
+        Properties().apply {
+            if (keystorePropertiesFile.exists()) {
+                keystorePropertiesFile.inputStream().use(::load)
+            }
         }
-    }
     val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
     val envKeystorePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
     val envKeyAlias = System.getenv("PLAY_KEY_ALIAS")
     val envKeyPassword = System.getenv("PLAY_KEY_PASSWORD")
 
-    val resolvedKeystoreFile = when {
-        !envKeystorePath.isNullOrBlank() && file(envKeystorePath).exists() -> file(envKeystorePath)
-        keystorePropertiesFile.exists() -> {
-            val path = keystoreProps.getProperty("storeFile", "")
-            if (path.isNotBlank() && rootProject.file(path).exists()) rootProject.file(path) else null
+    val resolvedKeystoreFile =
+        when {
+            !envKeystorePath.isNullOrBlank() && file(envKeystorePath).exists() -> file(envKeystorePath)
+            keystorePropertiesFile.exists() -> {
+                val path = keystoreProps.getProperty("storeFile", "")
+                if (path.isNotBlank() && rootProject.file(path).exists()) rootProject.file(path) else null
+            }
+            else -> null
         }
-        else -> null
-    }
 
     signingConfigs {
         if (resolvedKeystoreFile != null) {

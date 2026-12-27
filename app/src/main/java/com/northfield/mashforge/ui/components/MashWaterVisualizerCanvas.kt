@@ -159,9 +159,10 @@ fun MashWaterVisualizerCanvas(
                         )
                         drawPath(path = foamPath, color = Color(0xFFFFFBF2))
                         // Micro-bubbles & glass shine
-                        drawCircle(Color.White.copy(alpha = 0.24f), radius = 2.2f, center = Offset(w * 0.36f, h * 0.65f))
-                        drawCircle(Color.White.copy(alpha = 0.20f), radius = 1.8f, center = Offset(w * 0.60f, h * 0.48f))
-                        drawCircle(Color.White.copy(alpha = 0.18f), radius = 1.6f, center = Offset(w * 0.48f, h * 0.74f))
+                        val bubbleColor = Color.White.copy(alpha = 0.22f)
+                        drawCircle(bubbleColor, radius = 2.2f, center = Offset(w * 0.36f, h * 0.65f))
+                        drawCircle(bubbleColor, radius = 1.8f, center = Offset(w * 0.60f, h * 0.48f))
+                        drawCircle(bubbleColor, radius = 1.6f, center = Offset(w * 0.48f, h * 0.74f))
                         drawLine(
                             color = Color.White.copy(alpha = 0.35f),
                             start = Offset(w * 0.24f, h * 0.14f),
@@ -238,7 +239,9 @@ fun MashWaterVisualizerCanvas(
                             )
                             Text(
                                 text = "${saltPlan.predictedMashPh}",
-                                style = TabularMetricStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
+                                style = TabularMetricStyle.copy(
+                                    fontSize = MaterialTheme.typography.titleMedium.fontSize,
+                                ),
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.testTag("text_predicted_mash_ph"),
                             )

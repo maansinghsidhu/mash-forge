@@ -127,7 +127,9 @@ fun WaterLabStep(
 
                 val src = state.activeRecipe.sourceWater
                 Text(
-                    text = "Source (ppm): Ca ${src.calciumPpm.toInt()} · Mg ${src.magnesiumPpm.toInt()} · Na ${src.sodiumPpm.toInt()} · Cl ${src.chloridePpm.toInt()} · SO₄ ${src.sulfatePpm.toInt()} · HCO₃ ${src.bicarbonatePpm.toInt()}",
+                    text = "Source (ppm): Ca ${src.calciumPpm.toInt()} · Mg ${src.magnesiumPpm.toInt()} · " +
+                        "Na ${src.sodiumPpm.toInt()} · Cl ${src.chloridePpm.toInt()} · " +
+                        "SO₄ ${src.sulfatePpm.toInt()} · HCO₃ ${src.bicarbonatePpm.toInt()}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -298,9 +300,17 @@ fun WaterLabStep(
                     MetricPill("CaCl₂", cacl2Text, Modifier.testTag("metric_cacl2"))
                     MetricPill("Epsom (MgSO₄)", epsomText, Modifier.testTag("metric_epsom"))
                     if (state.activeRecipe.usePhosphoricAcid) {
-                        MetricPill("Phosphoric 10%", "${state.saltPlan.phosphoricAcid10Ml} mL", Modifier.testTag("metric_acid"))
+                        MetricPill(
+                            label = "Phosphoric 10%",
+                            value = "${state.saltPlan.phosphoricAcid10Ml} mL",
+                            modifier = Modifier.testTag("metric_acid"),
+                        )
                     } else {
-                        MetricPill("Lactic 88%", "${state.saltPlan.lacticAcid88Ml} mL", Modifier.testTag("metric_acid"))
+                        MetricPill(
+                            label = "Lactic 88%",
+                            value = "${state.saltPlan.lacticAcid88Ml} mL",
+                            modifier = Modifier.testTag("metric_acid"),
+                        )
                     }
                 }
             }
@@ -325,7 +335,8 @@ fun WaterLabStep(
             onPickImage = { imagePicker.launch("image/*") },
             onRunSample = {
                 onRunAiParse(
-                    "Denver Marston Municipal Report: Ca 34 ppm, Mg 9 ppm, Na 22 ppm, Cl 27 ppm, SO4 52 ppm, HCO3 78 ppm",
+                    "Denver Marston Report: Ca 34 ppm, Mg 9 ppm, Na 22 ppm, " +
+                        "Cl 27 ppm, SO4 52 ppm, HCO3 78 ppm",
                     null,
                 )
             },
@@ -513,7 +524,8 @@ private fun AiWaterScannerDialog(
                         ) {
                             Text(ext.sourceName, style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "Ca ${ext.calciumPpm} · Mg ${ext.magnesiumPpm} · Cl ${ext.chloridePpm} · SO₄ ${ext.sulfatePpm} · HCO₃ ${ext.bicarbonatePpm}",
+                                text = "Ca ${ext.calciumPpm} · Mg ${ext.magnesiumPpm} · Cl ${ext.chloridePpm} · " +
+                                    "SO₄ ${ext.sulfatePpm} · HCO₃ ${ext.bicarbonatePpm}",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             Text(

@@ -173,8 +173,14 @@ object BrewChemistryEngine {
 
         val predictedPh = predictMashPh(grains, resultingProfile, safeLiters, lacticMl, phosphoricMl)
         val baseAlk = alkalinityAsCaCo3(resultingProfile.bicarbonatePpm)
-        val acidAlkDrop = (lacticMl * LACTIC_88_CACO3_MG_PER_ML + phosphoricMl * PHOSPHORIC_10_CACO3_MG_PER_ML) / safeLiters
-        val finalRa = residualAlkalinityCaCo3(baseAlk - acidAlkDrop, resultingProfile.calciumPpm, resultingProfile.magnesiumPpm)
+        val acidAlkDrop =
+            (lacticMl * LACTIC_88_CACO3_MG_PER_ML + phosphoricMl * PHOSPHORIC_10_CACO3_MG_PER_ML) / safeLiters
+        val finalRa =
+            residualAlkalinityCaCo3(
+                baseAlk - acidAlkDrop,
+                resultingProfile.calciumPpm,
+                resultingProfile.magnesiumPpm,
+            )
         val actualRatio = if (resultingProfile.chloridePpm > 0.5) {
             resultingProfile.sulfatePpm / resultingProfile.chloridePpm
         } else {
@@ -331,8 +337,15 @@ object BrewChemistryEngine {
         } else {
             0.0
         }
-        val realExtract = 0.1808 * ri + 0.8192 * (if (fg >= 1.0) (182.4601 * fg * fg * fg - 775.6821 * fg * fg + 1262.7794 * fg - 669.5622) else 0.0)
-        val caloriesPer355Ml = (((6.9 * (abv * 0.789) + 4.0 * (realExtract - 0.1).coerceAtLeast(0.0)) * fg * 3.55)).coerceAtLeast(0.0)
+        val fgPlato =
+            if (fg >= 1.0) {
+                182.4601 * fg * fg * fg - 775.6821 * fg * fg + 1262.7794 * fg - 669.5622
+            } else {
+                0.0
+            }
+        val realExtract = 0.1808 * ri + 0.8192 * fgPlato
+        val calRaw = (6.9 * (abv * 0.789) + 4.0 * (realExtract - 0.1).coerceAtLeast(0.0)) * fg * 3.55
+        val caloriesPer355Ml = calRaw.coerceAtLeast(0.0)
 
         val tempCorrectedHydro = correctHydrometerTemp(
             measuredSg = reading.rawHydrometerSg,

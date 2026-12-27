@@ -259,8 +259,11 @@ fun GravityLogStep(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(session.recipeName, style = MaterialTheme.typography.titleSmall)
+                                    val ogStr = "%.3f".format(session.originalGravitySg)
+                                    val fgStr = "%.3f".format(session.correctedFinalGravitySg)
                                     Text(
-                                        text = "OG ${"%.3f".format(session.originalGravitySg)} -> FG ${"%.3f".format(session.correctedFinalGravitySg)} · ${session.abvPercent}% ABV · pH ${session.predictedMashPh}",
+                                        text = "OG $ogStr -> FG $fgStr · ${session.abvPercent}% ABV · " +
+                                            "pH ${session.predictedMashPh}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.secondary,
                                     )

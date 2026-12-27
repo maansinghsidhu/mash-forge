@@ -79,7 +79,8 @@ class ExportAndAiFallbackTest {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val service = WaterAndGrainAiService(app)
         val parsed = service.parseWaterOrGrainReport(
-            "Portland Lab Report\nCalcium 32 ppm, Magnesium 6 ppm, Sodium 11 ppm, Chloride 18 ppm, Sulfate 64 ppm, Bicarbonate 55 ppm",
+            "Portland Lab Report\nCalcium 32 ppm, Magnesium 6 ppm, Sodium 11 ppm, " +
+                "Chloride 18 ppm, Sulfate 64 ppm, Bicarbonate 55 ppm",
         )
         assertEquals(32.0, parsed.calciumPpm, 0.1)
         assertEquals(6.0, parsed.magnesiumPpm, 0.1)

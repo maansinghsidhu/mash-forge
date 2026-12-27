@@ -75,7 +75,11 @@ fun BoilColorStep(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    MetricPill("Est OG", "%.3f".format(state.boilSummary.estimatedOg), Modifier.testTag("metric_est_og"))
+                    MetricPill(
+                        label = "Est OG",
+                        value = "%.3f".format(state.boilSummary.estimatedOg),
+                        modifier = Modifier.testTag("metric_est_og"),
+                    )
                     MetricPill("Tinseth IBU", "${state.boilSummary.totalIbu}", Modifier.testTag("metric_tinseth_ibu"))
                     MetricPill("Morey SRM", "${state.boilSummary.moreySrm}", Modifier.testTag("metric_morey_srm"))
                     MetricPill("EBC", "${state.boilSummary.ebc}")
@@ -99,7 +103,10 @@ fun BoilColorStep(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Hop Schedule (${state.activeRecipe.hopSchedule.size})", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Hop Schedule (${state.activeRecipe.hopSchedule.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     OutlinedButton(
                         onClick = { showAddHopDialog = true },
                         modifier = Modifier.testTag("btn_add_hop"),
@@ -117,7 +124,8 @@ fun BoilColorStep(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(hop.name, style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = "${hop.weightGrams} g · ${hop.alphaAcidPercent}% AA · ${hop.boilMinutes}m (${hop.use.name})",
+                                text = "${hop.weightGrams} g · ${hop.alphaAcidPercent}% AA · " +
+                                    "${hop.boilMinutes}m (${hop.use.name})",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

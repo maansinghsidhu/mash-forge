@@ -134,7 +134,9 @@ class CloudSyncRepository(
 
             if (db == null || uid == null) {
                 preferencesRepository.setLastCloudSyncEpochMs(now)
-                val msg = "Verified local archive (${recipes.size} recipes, ${waters.size} water profiles, ${sessions.size} logs)"
+                val msg =
+                    "Verified local archive (${recipes.size} recipes, " +
+                        "${waters.size} water profiles, ${sessions.size} logs)"
                 _state.value = _state.value.copy(
                     isBusy = false,
                     lastSyncEpochMs = now,
@@ -192,7 +194,9 @@ class CloudSyncRepository(
             }
 
             preferencesRepository.setLastCloudSyncEpochMs(now)
-            val syncedMsg = "Synced ${recipes.size} recipes & ${sessions.size} batches to ${BuildConfig.FIRESTORE_DATABASE_ID}"
+            val syncedMsg =
+                "Synced ${recipes.size} recipes & ${sessions.size} batches " +
+                    "to ${BuildConfig.FIRESTORE_DATABASE_ID}"
             _state.value = _state.value.copy(
                 isBusy = false,
                 lastSyncEpochMs = now,
