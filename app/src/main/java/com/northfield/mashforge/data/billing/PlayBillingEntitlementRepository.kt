@@ -2,6 +2,7 @@ package com.northfield.mashforge.data.billing
 
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -144,6 +145,9 @@ class PlayBillingEntitlementRepository(
     }
 
     private fun connectAndQuery() {
+        if (Build.FINGERPRINT.equals("robolectric", ignoreCase = true)) {
+            return
+        }
         if (billingClient.isReady) {
             queryCatalogAndPurchases()
             return

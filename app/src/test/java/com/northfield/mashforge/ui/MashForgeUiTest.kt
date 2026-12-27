@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -58,15 +59,10 @@ class MashForgeUiTest {
         composeRule.onNodeWithTag("btn_open_pro").performClick()
         composeRule.onNodeWithTag("toggle_debug_pro_preview").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_paywall_back").performClick()
+        composeRule.onNodeWithText("PRO").assertIsDisplayed()
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("btn_open_ai_scanner").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithTag("btn_open_ai_scanner").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("btn_run_sample_ai").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithTag("btn_run_sample_ai").performClick()
+        composeRule.onNodeWithTag("btn_run_sample_ai").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("ai_extraction_result").fetchSemanticsNodes().isNotEmpty()
         }

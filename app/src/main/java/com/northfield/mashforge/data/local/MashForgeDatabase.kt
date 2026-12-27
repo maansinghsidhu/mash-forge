@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import java.util.WeakHashMap
 
 @Database(
     entities = [
@@ -18,16 +19,19 @@ abstract class MashForgeDatabase : RoomDatabase() {
     abstract fun mashForgeDao(): MashForgeDao
 
     companion object {
-        @Volatile
-        private var instance: MashForgeDatabase? = null
+        private val instances = WeakHashMap<Context, MashForgeDatabase>()
 
-        fun getInstance(context: Context): MashForgeDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    MashForgeDatabase::class.java,
-                    "mashforge.db",
-                ).build().also { instance = it }
+        fun getInstance(context: Context): MashForgeDatabase {
+            val appContext = context.applicationContext ?: context
+            return synchronized(instances) {
+                instances.getOrPut(appContext) {
+                    Room.databaseBuilder(
+                        appContext,
+                        MashForgeDatabase::class.java,
+                        "mashforge.db",
+                    ).build()
+                }
             }
+        }
     }
 }

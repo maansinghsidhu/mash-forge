@@ -2,20 +2,20 @@ package com.northfield.mashforge.data.prefs
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-
-private val Context.mashForgeDataStore: DataStore<Preferences> by preferencesDataStore(name = "mashforge_prefs")
+import java.util.WeakHashMap
 
 data class AppPreferences(
     val activeRecipeId: String = "preset_west_coast_ipa",
@@ -26,7 +26,10 @@ data class AppPreferences(
     val lastCloudSyncEpochMs: Long = 0L,
 )
 
-class PreferencesRepository(private val context: Context) {
+class PreferencesRepository(context: Context) {
+
+    private val appContext = context.applicationContext ?: context
+    private val dataStore: DataStore<Preferences> = getOrCreateDataStore(appContext)
 
     private object Keys {
         val ACTIVE_RECIPE_ID = stringPreferencesKey("active_recipe_id")
@@ -37,7 +40,7 @@ class PreferencesRepository(private val context: Context) {
         val LAST_CLOUD_SYNC = longPreferencesKey("last_cloud_sync_epoch_ms")
     }
 
-    val preferencesFlow: Flow<AppPreferences> = context.mashForgeDataStore.data.map { prefs ->
+    val preferencesFlow: Flow<AppPreferences> = dataStore.data.map { prefs ->
         AppPreferences(
             activeRecipeId = prefs[Keys.ACTIVE_RECIPE_ID] ?: "preset_west_coast_ipa",
             useMetricUnits = prefs[Keys.USE_METRIC] ?: true,
@@ -54,37 +57,50 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setActiveRecipeId(id: String) {
         withContext(Dispatchers.IO) {
-            context.mashForgeDataStore.edit { it[Keys.ACTIVE_RECIPE_ID] = id }
+            dataStore.edit { it[Keys.ACTIVE_RECIPE_ID] = id }
         }
     }
 
     suspend fun setUseMetricUnits(metric: Boolean) {
         withContext(Dispatchers.IO) {
-            context.mashForgeDataStore.edit { it[Keys.USE_METRIC] = metric }
+            dataStore.edit { it[Keys.USE_METRIC] = metric }
         }
     }
 
     suspend fun setUseDynamicColor(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.mashForgeDataStore.edit { it[Keys.USE_DYNAMIC_COLOR] = enabled }
+            dataStore.edit { it[Keys.USE_DYNAMIC_COLOR] = enabled }
         }
     }
 
     suspend fun setDebugProPreview(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.mashForgeDataStore.edit { it[Keys.DEBUG_PRO_PREVIEW] = enabled }
+            dataStore.edit { it[Keys.DEBUG_PRO_PREVIEW] = enabled }
         }
     }
 
     suspend fun setActiveBrewStepIndex(index: Int) {
         withContext(Dispatchers.IO) {
-            context.mashForgeDataStore.edit { it[Keys.ACTIVE_BREW_STEP] = index.coerceAtLeast(0) }
+            dataStore.edit { it[Keys.ACTIVE_BREW_STEP] = index.coerceAtLeast(0) }
         }
     }
 
     suspend fun setLastCloudSyncEpochMs(epochMs: Long) {
         withContext(Dispatchers.IO) {
-            context.mashForgeDataStore.edit { it[Keys.LAST_CLOUD_SYNC] = epochMs }
+            dataStore.edit { it[Keys.LAST_CLOUD_SYNC] = epochMs }
         }
+    }
+
+    companion object {
+        private val stores = WeakHashMap<Context, DataStore<Preferences>>()
+
+        private fun getOrCreateDataStore(appContext: Context): DataStore<Preferences> =
+            synchronized(stores) {
+                stores.getOrPut(appContext) {
+                    PreferenceDataStoreFactory.create(
+                        produceFile = { appContext.preferencesDataStoreFile("mashforge_prefs") },
+                    )
+                }
+            }
     }
 }
