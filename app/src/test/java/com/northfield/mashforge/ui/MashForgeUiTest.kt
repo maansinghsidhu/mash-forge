@@ -61,8 +61,8 @@ class MashForgeUiTest {
         composeRule.onNodeWithText("PRO").assertIsDisplayed()
 
         composeRule.onNodeWithTag("btn_open_ai_scanner").performScrollTo().performClick()
-        composeRule.onNodeWithTag("btn_run_sample_ai").assertIsDisplayed().performClick()
-        composeRule.onNodeWithTag("ai_extraction_result").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_apply_ai_result").performClick()
+        composeRule.onNodeWithTag("btn_run_sample_ai").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("ai_extraction_result").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_apply_ai_result").performScrollTo().performClick()
     }
 }

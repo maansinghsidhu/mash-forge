@@ -143,54 +143,87 @@ fun WaterLabStep(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(14.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.AutoAwesome,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary,
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.AutoAwesome,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary,
+                            )
+                            Text(
+                                text = "AI Water Report Scanner",
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                        }
                         Text(
-                            text = "AI Water Report Scanner",
-                            style = MaterialTheme.typography.titleSmall,
+                            text = if (state.entitlement.tier == AppTier.PRO) {
+                                "Extract Ca/Mg/Na/Cl/SO₄/HCO₃ from city PDFs, photos, or pasted text."
+                            } else {
+                                "Pro: Parse municipal water reports & malt receipts via Gemini."
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Text(
-                        text = if (state.entitlement.tier == AppTier.PRO) {
-                            "Extract Ca/Mg/Na/Cl/SO₄/HCO₃ from city PDFs, photos, or pasted text."
-                        } else {
-                            "Pro: Parse municipal water reports & malt receipts via Gemini."
+                    Button(
+                        onClick = {
+                            if (state.entitlement.tier == AppTier.PRO) {
+                                showAiScannerDialog = !showAiScannerDialog
+                            } else {
+                                onOpenPro()
+                            }
                         },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                        modifier = Modifier.testTag("btn_open_ai_scanner"),
+                    ) {
+                        val label =
+                            if (state.entitlement.tier != AppTier.PRO) {
+                                "Pro"
+                            } else if (showAiScannerDialog) {
+                                "Hide"
+                            } else {
+                                "Scan"
+                            }
+                        Text(label)
+                    }
                 }
-                Button(
-                    onClick = {
-                        if (state.entitlement.tier == AppTier.PRO) {
-                            showAiScannerDialog = true
-                        } else {
-                            onOpenPro()
-                        }
-                    },
-                    modifier = Modifier.testTag("btn_open_ai_scanner"),
-                ) {
-                    Text(if (state.entitlement.tier == AppTier.PRO) "Scan" else "Pro")
+
+                if (showAiScannerDialog && state.entitlement.tier == AppTier.PRO) {
+                    AiWaterScannerPanel(
+                        aiState = state.aiScanner,
+                        onInputChange = onAiInputText,
+                        onPickImage = { imagePicker.launch("image/*") },
+                        onRunSample = {
+                            onRunAiParse(
+                                "Denver Marston Report: Ca 34 ppm, Mg 9 ppm, Na 22 ppm, " +
+                                    "Cl 27 ppm, SO4 52 ppm, HCO3 78 ppm",
+                                null,
+                            )
+                        },
+                        onRunParse = { onRunAiParse(null, null) },
+                        onApply = {
+                            onApplyAiResult()
+                            showAiScannerDialog = false
+                        },
+                    )
                 }
             }
         }
@@ -327,27 +360,6 @@ fun WaterLabStep(
             },
         )
     }
-
-    if (showAiScannerDialog) {
-        AiWaterScannerDialog(
-            aiState = state.aiScanner,
-            onInputChange = onAiInputText,
-            onPickImage = { imagePicker.launch("image/*") },
-            onRunSample = {
-                onRunAiParse(
-                    "Denver Marston Report: Ca 34 ppm, Mg 9 ppm, Na 22 ppm, " +
-                        "Cl 27 ppm, SO4 52 ppm, HCO3 78 ppm",
-                    null,
-                )
-            },
-            onRunParse = { onRunAiParse(null, null) },
-            onApply = {
-                onApplyAiResult()
-                showAiScannerDialog = false
-            },
-            onDismiss = { showAiScannerDialog = false },
-        )
-    }
 }
 
 @Composable
@@ -462,96 +474,83 @@ private fun IonField(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AiWaterScannerDialog(
+private fun AiWaterScannerPanel(
     aiState: AiScannerState,
     onInputChange: (String) -> Unit,
     onPickImage: () -> Unit,
     onRunSample: () -> Unit,
     onRunParse: () -> Unit,
     onApply: () -> Unit,
-    onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Gemini Water & Grain Scanner") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = aiState.rawText,
-                    onValueChange = onInputChange,
-                    label = { Text("Paste Water Report or Grain List") },
-                    minLines = 3,
-                    maxLines = 5,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_ai_report_text"),
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = aiState.rawText,
+            onValueChange = onInputChange,
+            label = { Text("Paste Water Report or Grain List") },
+            minLines = 2,
+            maxLines = 4,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_ai_report_text"),
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            OutlinedButton(onClick = onPickImage) {
+                Text("Pick Photo")
+            }
+            OutlinedButton(
+                onClick = onRunSample,
+                modifier = Modifier.testTag("btn_run_sample_ai"),
+            ) {
+                Text("Sample Report")
+            }
+            Button(
+                onClick = onRunParse,
+                enabled = !aiState.isParsing,
+                modifier = Modifier.testTag("btn_extract_ai"),
+            ) {
+                Text("Extract")
+            }
+        }
+        if (aiState.isParsing) {
+            CircularProgressIndicator()
+        }
+        aiState.lastExtraction?.let { ext ->
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("ai_extraction_result"),
+            ) {
+                Column(
+                    modifier = Modifier.padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    OutlinedButton(onClick = onPickImage) {
-                        Text("Pick Photo")
-                    }
-                    OutlinedButton(
-                        onClick = onRunSample,
-                        modifier = Modifier.testTag("btn_run_sample_ai"),
-                    ) {
-                        Text("Sample Report")
-                    }
+                    Text(ext.sourceName, style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        text = "Ca ${ext.calciumPpm} · Mg ${ext.magnesiumPpm} · Cl ${ext.chloridePpm} · " +
+                            "SO₄ ${ext.sulfatePpm} · HCO₃ ${ext.bicarbonatePpm}",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(
+                        text = ext.providerLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
                     Button(
-                        onClick = onRunParse,
-                        enabled = !aiState.isParsing,
-                        modifier = Modifier.testTag("btn_extract_ai"),
+                        onClick = onApply,
+                        modifier = Modifier.testTag("btn_apply_ai_result"),
                     ) {
-                        Text("Extract")
+                        Text("Apply to Batch")
                     }
                 }
-                if (aiState.isParsing) {
-                    CircularProgressIndicator()
-                }
-                aiState.lastExtraction?.let { ext ->
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainer,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("ai_extraction_result"),
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Text(ext.sourceName, style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                text = "Ca ${ext.calciumPpm} · Mg ${ext.magnesiumPpm} · Cl ${ext.chloridePpm} · " +
-                                    "SO₄ ${ext.sulfatePpm} · HCO₃ ${ext.bicarbonatePpm}",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            Text(
-                                text = ext.providerLabel,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.secondary,
-                            )
-                        }
-                    }
-                }
-                aiState.errorMessage?.let { err ->
-                    Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
             }
-        },
-        confirmButton = {
-            Button(
-                onClick = onApply,
-                enabled = aiState.lastExtraction != null,
-                modifier = Modifier.testTag("btn_apply_ai_result"),
-            ) {
-                Text("Apply to Batch")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
-        },
-    )
+        }
+        aiState.errorMessage?.let { err ->
+            Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        }
+    }
 }
