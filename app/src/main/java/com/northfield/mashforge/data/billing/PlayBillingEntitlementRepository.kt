@@ -345,7 +345,6 @@ class PlayBillingEntitlementRepository(
 
     override suspend fun setDebugProPreview(enabled: Boolean) {
         if (!isDebugPreviewAllowed) return
-        preferencesRepository.setDebugProPreview(enabled)
         if (enabled) {
             _state.value = _state.value.copy(
                 tier = AppTier.PRO,
@@ -353,12 +352,14 @@ class PlayBillingEntitlementRepository(
                 isPendingPurchase = false,
                 statusMessage = "Debug Pro Preview enabled for verification",
             )
+            preferencesRepository.setDebugProPreview(true)
         } else {
             _state.value = _state.value.copy(
                 tier = AppTier.FREE,
                 isDebugPreview = false,
                 statusMessage = "Returned to Free tier",
             )
+            preferencesRepository.setDebugProPreview(false)
             refreshEntitlements()
         }
     }

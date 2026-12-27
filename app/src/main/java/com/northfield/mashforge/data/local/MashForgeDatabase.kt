@@ -21,14 +21,13 @@ abstract class MashForgeDatabase : RoomDatabase() {
         @Volatile
         private var instance: MashForgeDatabase? = null
 
-        fun getInstance(context: Context): MashForgeDatabase {
-            return instance ?: synchronized(this) {
+        fun getInstance(context: Context): MashForgeDatabase =
+            instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     MashForgeDatabase::class.java,
                     "mashforge.db",
                 ).build().also { instance = it }
             }
-        }
     }
 }
