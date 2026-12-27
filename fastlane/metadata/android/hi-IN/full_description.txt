@@ -1,10 +1,12 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+मैशफोर्ज (MashForge) क्राफ्ट ब्रुअर्स, ऑल-ग्रेन शौקיनों और प्रोसूमर्स के लिए परम ऑफ़लाइन-प्रथम पेशेवर होमब्यू वाटर केमिस्ट्री, स्ट्राइक तापमान और रिफ्रैक्टोमीटर एबीवी गणना लैब है। शून्य विज्ञापनों, शून्य अनिवार्य साइन-अप वॉल और स्पर्श उपकरण UI के साथ डिज़ाइन किया गया, मैशफोर्ज भद्दे डेस्कटॉप सॉफ़्टवेयर और सब्सक्रिप्शन-गेटेड मोबाइल ऐप्स को त्वरित, उच्च-सटीक ब्रूइंग गणित के साथ बदल देता है।
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+मुख्य विशेषताएं:
+- ऑल-ग्रेन वाटर केमिस्ट्री और सॉल्ट सॉल्वर: पामर और मोशर सूत्रों का उपयोग करके अवशिष्ट क्षारकता (RA) की गणना करें, माइनर लवॉन्ड अम्लता से मैश pH का अनुमान लगाएं, और कैल्शियम, मैग्नीशियम, सोडियम, क्लोराइड, सल्फेट और बाइकार्बोनेट आयनों को संतुलित करें।
+- सॉल्ट और एसिड एडिशन मैट्रिक्स: लक्षित बर्टन, पिल्सेन या म्यूनिख प्रोफाइल को हिट करने के लिए जिप्सम (CaSO₄), कैल्शियम क्लोराइड (CaCl₂), एप्सम साल्ट (MgSO₄), लैक्टिक एसिड (88%), और फॉस्फोरिक एसिड की सटीक खुराक दें।
+- स्ट्राइक तापमान और इन्फ्यूजन कैलकुलेटर: थर्मल मास सुधार के साथ सटीक पामर ग्रेन तापमान और जल मात्रा गणना।
+- टिन्सेथ IBU और मोरे SRM गणना: उबलते हॉप समय और माल्ट रंग स्पेक्ट्रम का वास्तविक समय अनुमान।
+- सीन टेरिल रिफ्रैक्टोमीटर एबीवी कैलकुलेटर: ओजी और एफजी ब्रिक्स रीडिंग से सटीक किण्वन क्षीणन और अंतिम एबीवी।
+- जेमिनी 2.5 फ्लैश द्वारा संचालित AI वॉटर रिपोर्ट स्कैनर: शहर की जल रिपोर्ट PDF, तस्वीरें या टेक्स्ट पेस्ट करके आयन मान तुरंत निकालें।
+- क्लाउड सिंक और PDF स्पेक शीट्स: मल्टी-डिफ़ाइस फ़ायरस्टोर सिंक और ब्रांडेड ब्रू-डे PDF निर्यात।
+
+ओपन-सोर्स और ऑफ़लाइन-प्रथम: कोई ट्रैकर नहीं, कोई विज्ञापन नहीं, 100% स्थानीय और विश्वसनीय ब्रूइंग लैब।

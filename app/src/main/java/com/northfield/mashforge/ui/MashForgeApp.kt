@@ -49,11 +49,13 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.billing.AppTier
 import com.northfield.mashforge.ui.components.MashWaterVisualizerCanvas
 import com.northfield.mashforge.ui.screens.BoilColorStep
@@ -173,12 +175,22 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 BrewLabStep.entries.forEach { step ->
+                                    val stepLabel = when (step) {
+                                        BrewLabStep.WATER -> stringResource(R.string.step_water)
+                                        BrewLabStep.MASH -> stringResource(R.string.step_mash)
+                                        BrewLabStep.BOIL -> stringResource(R.string.step_boil)
+                                        BrewLabStep.GRAVITY -> stringResource(R.string.step_abv)
+                                    }
                                     FilterChip(
                                         selected = state.selectedStep == step,
                                         onClick = { viewModel.selectStep(step) },
                                         label = {
                                             Text(
-                                                text = "${step.index + 1}. ${step.shortLabel}",
+                                                text = stringResource(
+                                                    R.string.step_tab_format,
+                                                    step.index + 1,
+                                                    stepLabel,
+                                                ),
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
                                             )
@@ -256,7 +268,12 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
             if (state.exportedPreviewText != null) {
                 AlertDialog(
                     onDismissRequest = viewModel::dismissExportPreview,
-                    title = { Text(state.exportedPreviewTitle ?: "Export Preview") },
+                    title = {
+                        Text(
+                            state.exportedPreviewTitle
+                                ?: stringResource(R.string.dialog_export_preview_title),
+                        )
+                    },
                     text = {
                         Column(
                             modifier = Modifier
@@ -278,7 +295,7 @@ fun MashForgeApp(viewModel: MashForgeViewModel) {
                                 .semantics { testTagsAsResourceId = true }
                                 .testTag("btn_close_export_preview"),
                         ) {
-                            Text("Done")
+                            Text(stringResource(R.string.btn_done))
                         }
                     },
                 )
@@ -327,7 +344,7 @@ private fun InstrumentHeaderBar(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.MenuBook,
-                        contentDescription = "Recipes",
+                        contentDescription = stringResource(R.string.cd_recipes),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                     Column(modifier = Modifier.weight(1f)) {
@@ -364,7 +381,7 @@ private fun InstrumentHeaderBar(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.WorkspacePremium,
-                        contentDescription = "MashForge Pro",
+                        contentDescription = stringResource(R.string.cd_mashforge_pro),
                         tint = if (isPro) {
                             MaterialTheme.colorScheme.onSecondaryContainer
                         } else {
@@ -373,7 +390,11 @@ private fun InstrumentHeaderBar(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = if (isPro) "PRO" else "Go Pro",
+                        text = if (isPro) {
+                            stringResource(R.string.badge_pro_active)
+                        } else {
+                            stringResource(R.string.btn_go_pro)
+                        },
                         style = MaterialTheme.typography.labelMedium,
                         maxLines = 1,
                         color = if (isPro) {
@@ -391,7 +412,7 @@ private fun InstrumentHeaderBar(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Settings,
-                    contentDescription = "Settings and Sync",
+                    contentDescription = stringResource(R.string.cd_settings_sync),
                 )
             }
         }

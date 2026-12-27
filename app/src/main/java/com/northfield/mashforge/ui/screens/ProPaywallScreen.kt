@@ -35,7 +35,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.billing.AppTier
 import com.northfield.mashforge.data.billing.EntitlementState
 import com.northfield.mashforge.data.billing.ProProductInfo
@@ -57,13 +59,16 @@ fun ProPaywallScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("MashForge Pro") },
+                title = { Text(stringResource(R.string.paywall_title)) },
                 navigationIcon = {
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier.testTag("btn_paywall_back"),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
                     }
                 },
             )
@@ -96,14 +101,17 @@ fun ProPaywallScreen(
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            text = if (entitlement.tier == AppTier.PRO) "Pro Tier Active" else "Upgrade Brew-House Lab",
+                            text = if (entitlement.tier == AppTier.PRO) {
+                                stringResource(R.string.paywall_status_active)
+                            } else {
+                                stringResource(R.string.paywall_status_upgrade)
+                            },
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
                     Text(
-                        text = "Unlock AI water-report & grain-bill scanning, multi-device Firestore sync, " +
-                            "branded PDF spec sheets, and unlimited saved recipes.",
+                        text = stringResource(R.string.paywall_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -117,8 +125,7 @@ fun ProPaywallScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        text = "Your Google Play purchase is pending confirmation. " +
-                            "Pro unlocks automatically once confirmed.",
+                        text = stringResource(R.string.paywall_pending_notice),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(12.dp),
@@ -127,10 +134,10 @@ fun ProPaywallScreen(
             }
 
             val benefits = listOf(
-                "AI municipal water-report & grain receipt parser (Gemini 2.5 Flash)",
-                "Multi-device recipe & batch log cloud sync",
-                "Branded Brew-Day PDF spec sheet export",
-                "Unlimited custom recipes & water comparison matrix",
+                stringResource(R.string.benefit_ai_scanner),
+                stringResource(R.string.benefit_cloud_sync),
+                stringResource(R.string.benefit_pdf_export),
+                stringResource(R.string.benefit_unlimited_recipes),
             )
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 benefits.forEach { item ->
@@ -184,7 +191,7 @@ fun ProPaywallScreen(
                                         color = MaterialTheme.colorScheme.secondary,
                                     ) {
                                         Text(
-                                            text = "BEST VALUE",
+                                            text = stringResource(R.string.badge_best_value),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSecondary,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -206,7 +213,13 @@ fun ProPaywallScreen(
                             },
                             modifier = Modifier.testTag("btn_buy_${product.productId}"),
                         ) {
-                            Text(if (entitlement.activeProductId == product.productId) "Active" else "Select")
+                            Text(
+                                if (entitlement.activeProductId == product.productId) {
+                                    stringResource(R.string.btn_plan_active)
+                                } else {
+                                    stringResource(R.string.btn_plan_select)
+                                },
+                            )
                         }
                     }
                 }
@@ -218,7 +231,7 @@ fun ProPaywallScreen(
                     .fillMaxWidth()
                     .testTag("btn_restore_purchases"),
             ) {
-                Text("Restore Google Play Purchases")
+                Text(stringResource(R.string.btn_restore_purchases))
             }
 
             if (entitlement.statusMessage.isNotBlank()) {
@@ -246,11 +259,11 @@ fun ProPaywallScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                             Text(
-                                text = "Debug Pro Preview (Test Only)",
+                                text = stringResource(R.string.debug_pro_title),
                                 style = MaterialTheme.typography.titleSmall,
                             )
                             Text(
-                                text = "Simulate Pro features locally in debug builds without billing.",
+                                text = stringResource(R.string.debug_pro_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

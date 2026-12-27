@@ -1,10 +1,10 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForge est le laboratoire professionnel ultime et 100 % hors-ligne de chimie de l’eau de brassage amateur, de température d’empâtage et de calcul d’ABV par réfractomètre pour les brasseurs artisanaux et passionnés all-grain. Conçu sans publicités, sans mur d’inscription obligatoire et doté d’une interface tactile d’instruments, MashForge remplace les logiciels de bureau lourds et les applications mobiles à abonnement par des mathématiques de brassage instantanées et de haute précision.
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+CARACTÉRISTIQUES PRINCIPALES :
+- Chimie de l’Eau All-Grain et Solveur de Sels : Calcule l’alcalinité résiduelle (AR) selon les formules de Palmer et Mosher, prédit le pH de la maiche à partir de l’acidité Lovibond des malts et équilibre les ions calcium, magnésium, sodium, chlorure, sulfate et bicarbonate.
+- Matrice d’Ajout de Sels et d’Acides : Dose avec précision le gypse (CaSO4), le chlorure de calcium (CaCl2), le sel d’Epsom (MgSO4), l’acide lactique (88%) et l’acide phosphorique pour atteindre les profils cibles Burton, Pilsen ou Munich.
+- Calculateur de Température d’Empâtage et d’Infusion : Calculs précis de la température du grain et du volume d’eau de Palmer avec correction de masse thermique.
+- Estimateur d’IBU Tinseth et SRM Morey : Utilisation du houblon en direct et aperçu du dégradé de couleur en verre pinte.
+- Calculateur ABV par Réfractomètre de Sean Terrill : Équation polynomiale cubique exacte de correction du moût pour les lectures Brix de réfractomètre fermenté, permettant de calculer la densité finale (FG) et le taux d’alcool (ABV) exacts sans erreurs d’interférence d’alcool.
+- Widgets Glance et Minuteurs : Widgets interactifs sur l’écran d’accueil Jetpack Glance et notifications persistantes avec compte à rebours pour les paliers d’empâtage et les ajouts de houblon.
+- Synchro Pro Optionnelle : Sauvegarde sécurisée sur Cloud Firestore pour la synchronisation multi-appareils des brassins et analyseur de rapports d’eau par Firebase AI Logic pour les brasseurs professionnels.

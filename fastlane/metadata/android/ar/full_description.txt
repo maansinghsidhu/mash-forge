@@ -1,10 +1,12 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+مُصمّم خصيصاً لهواة صنع البيرة الحرفية، ومحترفي الحبوب الكاملة (All-Grain)، يُعد MashForge المختبر المهني الأول والرائد في وضع عدم الاتصال (Offline-First) لكيمياء مياه تخمير البيرة، وحسابات درجة حرارة الهرس، وحسابات الكحول بالريفراكتوميتر. صُمم التطبيق بدون إعلانات نهائياً، وبدون متطلبات تسجيل مزعجة، مع واجهة مستخدم تحاكي الأدوات الدقيقة، ليستبدل البرامج المكتبية المعقدة وتطبيقات الجوال المقيدة بالاشتراكات بحسابات تخمير فورية عالية الدقة.
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+الميزات الرئيسية:
+- كيمياء مياه الحبوب الكاملة ومحلل الأملاح: حساب القلوية المتبقية (RA) باستخدام معادلات Palmer & Mosher، والتنبؤ بحموضة الهرس pH من حموضة الشعير، وموازنة أيونات الكالسيوم، والمغنيسيوم، والصوديوم، والكلوريد، والكبريتات، والبايوكربونات.
+- مصفوفة إضافة الأملاح والأحماض: جرعات دقيقة من الجبس (CaSO₄)، كلوريد الكالسيوم (CaCl₂)، ملح إبسوم (MgSO₄)، حمض اللاكتيك (88%)، وحامض الفوسفوريك للوصول إلى النحافة المستهدفة لملفات Burton أو Pilsen أو Munich.
+- حاسبة حرارة الهرس وحقن الماء: حسابات دقيقة لدرجة حرارة الحبوب حسب Palmer وحجم الماء مع تصحيح الكتلة الحرارية.
+- حسابات مرارة Tinseth IBU ولون Morey SRM: تقدير زمني حقيقي لأوقات غليان الجنجل وطيف ألوان الشعير.
+- تصحيح الكحول بالريفراكتوميتر (Sean Terrill): نسبة تخمير نهائية دقيقة ونسبة كحول نهائية ABV بناءً على قراءات بريكس OG و FG.
+- ماسح تقارير المياه بالذكاء الاصطناعي مدعوم بـ Gemini 2.5 Flash: استخراج قيم الأيونات فوراً من ملفات PDF لتقارير المياه البلدية، أو الصور، أو النصوص الملصقة.
+- المزامنة السحابية وأوراق مواصفات PDF: مزامنة Firestore عبر أجهزة متعددة وتصدير أوراق مواصفات PDF تحمل علامتك التجارية ليوم التخمير.
+
+مفتوح المصدر ويعمل بدون إنترنت: بدون متتبعات، بدون إعلانات، مختبر تخمير محلي 100% وموثوق.

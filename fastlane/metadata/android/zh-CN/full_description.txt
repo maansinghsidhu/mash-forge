@@ -1,10 +1,10 @@
-MashForge is the ultimate offline-first professional homebrew water chemistry, strike temperature, and refractometer ABV calculation lab for craft brewers, all-grain hobbyists, and prosumers. Designed with zero ads, zero mandatory sign-up walls, and a tactile instrument UI, MashForge replaces clunky desktop software and subscription-gated mobile apps with instant, high-precision brewing math.
+MashForge 是专为精酿爱好者和专业酿造者打造的终极离线优先家酿水质化学、糖化温度与折光仪 ABV 计算实验室。采用零广告、零强制注册墙以及触感仪表盘 UI，MashForge 以即时、高精度的酿造数学取代了笨重的桌面软件和订阅制移动应用。
 
-CORE FEATURES:
-- All-Grain Water Chemistry & Salt Solver: Calculate residual alkalinity (RA) using Palmer & Mosher formulas, predict mash pH from grain bill Lovibond acidity, and balance calcium, magnesium, sodium, chloride, sulfate, and bicarbonate ions.
-- Salt & Acid Addition Matrix: Accurately dose Gypsum (CaSO4), Calcium Chloride (CaCl2), Epsom Salt (MgSO4), Lactic Acid (88%), and Phosphoric Acid to hit target Burton, Pilsen, or Munich profiles.
-- Strike Temperature & Infusion Calculator: Precise Palmer grain temperature and water volume calculations with thermal mass correction.
-- Tinseth IBU & Morey SRM Estimator: Live hop utilization and pint-glass color gradient preview.
-- Sean Terrill Refractometer ABV Calculator: Exact cubic polynomial wort-correction equation for fermented refractometer Brix readings to calculate accurate Final Gravity (FG) and Alcohol By Volume (ABV) without alcohol interference errors.
-- Glance Widgets & Live Timers: Interactive Jetpack Glance home screen widgets and foreground notifications with countdowns for mash rests and hop additions.
-- Optional Pro Sync: Secure Cloud Firestore multi-device brew log backup and Firebase AI Logic photo receipt / water report parser for pro brewers.
+核心功能：
+- 全谷物水质化学与盐类计算器：使用 Palmer & Mosher 公式计算残余碱度 (RA)，根据麦芽 Lovibond 酸度预测糖化 pH，并精准平衡钙、镁、钠、氯、硫酸根和碳酸氢根离子。
+- 矿物盐与酸添加矩阵：精确添加石膏 (CaSO4)、氯化钙 (CaCl2)、泻盐 (MgSO4)、乳酸 (88%) 和磷酸，以契合目标伯顿 (Burton)、比尔森 (Pilsen) 或慕尼黑 (Munich) 水质配置文件。
+- 投料水温与注入计算器：结合热质量修正的精确 Palmer 麦芽温度与用水量计算。
+- Tinseth 苦味度 (IBU) 与 Morey 颜色 (SRM) 估计器：实时酒花利用率计算与品脱杯颜色渐变预览。
+- Sean Terrill 折光仪 ABV 计算器：采用精确的立方多项式麦汁修正方程处理发酵后折光仪 Brix 读数，在排除酒精折射干扰的同时计算准确的发酵终点比重 (FG) 和酒精度 (ABV)。
+- Glance 桌面小部件与实时计时器：带有糖化休息及酒花添加倒计时的互动式 Jetpack Glance 桌面小部件与前台通知。
+- 可选 Pro 云同步：安全的 Cloud Firestore 多设备酿造日志备份，以及面向专业酿造者的 Firebase AI 逻辑照片收据与水质报告解析器。

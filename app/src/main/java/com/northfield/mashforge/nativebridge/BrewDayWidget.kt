@@ -32,6 +32,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.northfield.mashforge.MainActivity
+import com.northfield.mashforge.R
 import com.northfield.mashforge.data.local.MashForgeDatabase
 import com.northfield.mashforge.data.local.MashForgeRepository
 import com.northfield.mashforge.data.prefs.PreferencesRepository
@@ -76,7 +77,7 @@ class BrewDayWidget : GlanceAppWidget() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "MASHFORGE · ${snapshot.stepProgress}",
+                    text = context.getString(R.string.widget_header_format, snapshot.stepProgress),
                     style = TextStyle(
                         color = GlanceTheme.colors.primary,
                         fontSize = 11.sp,
@@ -85,7 +86,7 @@ class BrewDayWidget : GlanceAppWidget() {
                 )
                 Spacer(modifier = GlanceModifier.defaultWeight())
                 Text(
-                    text = "pH ${snapshot.predictedMashPh}",
+                    text = context.getString(R.string.widget_ph_format, snapshot.predictedMashPh.toString()),
                     style = TextStyle(
                         color = GlanceTheme.colors.secondary,
                         fontSize = 12.sp,
@@ -118,7 +119,7 @@ class BrewDayWidget : GlanceAppWidget() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Next Step →",
+                    text = context.getString(R.string.widget_next_step),
                     modifier = GlanceModifier
                         .background(GlanceTheme.colors.primaryContainer)
                         .cornerRadius(12.dp)
@@ -132,7 +133,7 @@ class BrewDayWidget : GlanceAppWidget() {
                 )
                 Spacer(modifier = GlanceModifier.width(8.dp))
                 Text(
-                    text = "Open Lab",
+                    text = context.getString(R.string.widget_open_lab),
                     modifier = GlanceModifier
                         .background(GlanceTheme.colors.secondaryContainer)
                         .cornerRadius(12.dp)
@@ -180,7 +181,7 @@ class BrewDayWidget : GlanceAppWidget() {
             return WidgetBrewSnapshot(
                 recipeName = active.name,
                 stepTitle = currentStep.title,
-                stepProgress = "STEP ${idx + 1}/${steps.size}",
+                stepProgress = context.getString(R.string.widget_step_progress, idx + 1, steps.size),
                 targetTempC = currentStep.targetTempC,
                 predictedMashPh = saltPlan.predictedMashPh,
             )

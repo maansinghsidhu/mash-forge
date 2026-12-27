@@ -1,12 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MashForge</string>
-    <string name="widget_label">MashForge ビール醸造ラボ</string>
-    <string name="widget_description">現在の糖化または沸騰の段階、目標温度、予測pHを表示します。</string>
-    <string name="notification_channel_name">ブリューデイ ステップ タイマー</string>
-    <string name="notification_channel_desc">糖化休止とホップ投入のカウントダウンアラート。</string>
+    <string name="widget_label">MashForge ブリュ-ステップ</string>
+    <string name="widget_description">現在のマッシュまたは煮沸ステップ、目標温度、および予想されるマッシュpHを表示します。</string>
+    <string name="notification_channel_name">醸造日ステップタイマー</string>
+    <string name="notification_channel_desc">マッシュレストとホップ添加のカウントダウン通知。</string>
     <string name="shortcut_water_short">水質ラボ</string>
-    <string name="shortcut_water_long">水質化学および塩分ソルバーを開く</string>
+    <string name="shortcut_water_long">水質化学および塩類ソルバーを開く</string>
     <string name="shortcut_abv_short">ABVラボ</string>
     <string name="shortcut_abv_long">屈折計ABV計算機を開く</string>
+
+    <!-- Navigation & Header -->
+    <string name="cd_recipes">レシピ</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_settings_sync">設定と同期</string>
+    <string name="cd_mashforge_pro">MashForge Pro</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="btn_go_pro">Proにアップグレード</string>
+    <string name="step_water">水質</string>
+    <string name="step_mash">マッシュ</string>
+    <string name="step_boil">煮沸</string>
+    <string name="step_abv">ABV</string>
+    <string name="step_tab_format">%1$d. %2$s</string>
+    <string name="dialog_export_preview_title">エクスポートプレビュー</string>
+    <string name="btn_done">完了</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_apply">適用</string>
+    <string name="btn_add">追加</string>
+    <string name="btn_create">作成</string>
+    <string name="btn_import">インポート</string>
+
+    <!-- Interactive Canvas -->
+    <string name="canvas_srm_label">%1$s SRM</string>
+    <string name="canvas_ibu_label">%1$s IBU</string>
+    <string name="canvas_beer_color_cd">ビール色プレビュー %1$s SRM</string>
+    <string name="canvas_mash_ph_heading">マッシュpH</string>
+    <string name="canvas_so4_cl_heading">SO₄:Cl 比率</string>
+    <string name="canvas_malty_endpoint">モルティ (Cl⁻)</string>
+    <string name="canvas_spectrum_title">硫酸塩 / 塩化物 スペクトル</string>
+    <string name="canvas_crisp_endpoint">クリスプ (SO₄²⁻)</string>
+    <string name="canvas_slider_cd">硫酸塩・塩化物バランススペクトルスライダー</string>
+    <string name="chip_balance_malty">モルティ 1:2</string>
+    <string name="chip_balance_balanced">バランス 1:1</string>
+    <string name="chip_balance_crisp">クリスプ 3:1</string>
+
+    <!-- Water Lab Step -->
+    <string name="water_source_heading">水源水道水</string>
+    <string name="btn_edit_ions">イオン編集</string>
+    <string name="water_source_ppm_summary">水源 (ppm): Ca %1$d · Mg %2$d · Na %3$d · Cl %4$d · SO₄ %5$d · HCO₃ %6$d</string>
+    <string name="ai_scanner_title">AI水質レポートスキャナー</string>
+    <string name="ai_scanner_desc_pro">自治体PDF、写真、貼り付けテキストからCa/Mg/Na/Cl/SO₄/HCO₃を抽出します。</string>
+    <string name="ai_scanner_desc_free">Pro: Geminiを使用して水質レポートとモルトレシートを解析します。</string>
+    <string name="btn_scanner_pro">Pro</string>
+    <string name="btn_scanner_hide">非表示</string>
+    <string name="btn_scanner_scan">スキャン</string>
+    <string name="water_solver_heading">マッシュ用水塩類・酸ソルバー</string>
+    <string name="water_ra_format">RA %1$s ppm</string>
+    <string name="water_target_ph_label">ターゲットマッシュpH</string>
+    <string name="acid_phosphoric_10" formatted="false">酸: リン酸 10%</string>
+    <string name="acid_lactic_88" formatted="false">酸: 乳酸 88%</string>
+    <string name="metric_gypsum">石膏 (CaSO₄)</string>
+    <string name="metric_cacl2">塩化カルシウム (CaCl₂)</string>
+    <string name="metric_epsom">エプソム塩 (MgSO₄)</string>
+    <string name="metric_phosphoric_10" formatted="false">リン酸 10%</string>
+    <string name="metric_lactic_88" formatted="false">乳酸 88%</string>
+    <string name="dialog_edit_water_title">水源イオン (ppm)</string>
+    <string name="label_profile_name">プロファイル名</string>
+    <string name="default_custom_water_name">カスタムウォーター</string>
+    <string name="label_paste_report">水質レポートまたはモルトリストを貼り付け</string>
+    <string name="btn_pick_photo">写真を選択</string>
+    <string name="btn_sample_report">サンプルレポート</string>
+    <string name="btn_extract">抽出</string>
+    <string name="btn_apply_to_batch">バッチに適用</string>
+
+    <!-- Mash & Strike Step -->
+    <string name="mash_strike_heading">パーマー ストライkウォーター注入</string>
+    <string name="mash_target_label">マッシュターゲット</string>
+    <string name="mash_grain_temp_label">麦芽温度</string>
+    <string name="mash_ratio_label">マッシュ比 (L/kg)</string>
+    <string name="metric_strike_temp">ストライク温度</string>
+    <string name="metric_mash_water">マッシュ水量</string>
+    <string name="metric_sparge_water">スパージ水量</string>
+    <string name="metric_tun_volume">マッシュタン容量</string>
+    <string name="brew_step_counter">醸造ステップ %1$d/%2$d</string>
+    <string name="brew_step_default">マッシュレスト</string>
+    <string name="btn_pause_timer">タイマー一時停止</string>
+    <string name="btn_start_timer">タイマー開始 &amp; 通知</string>
+    <string name="btn_next_step">次のステップ</string>
+    <string name="grain_bill_heading">グレインビル (%1$d)</string>
+    <string name="btn_add_malt">モルト追加</string>
+    <string name="cd_remove_item">%1$s を削除</string>
+    <string name="dialog_add_grain_title">糖化原料追加</string>
+    <string name="label_malt_name">モルト名</string>
+    <string name="label_weight_kg">重量 (kg)</string>
+    <string name="label_lovibond">リビボンド (°L)</string>
+
+    <!-- Boil & Color Step -->
+    <string name="boil_heading">ティンセス苦味 &amp; モーリー色彩</string>
+    <string name="metric_est_og">推定OG</string>
+    <string name="metric_tinseth_ibu">ティンセスIBU</string>
+    <string name="metric_morey_srm">モーリーSRM</string>
+    <string name="metric_ebc">EBC</string>
+    <string name="hop_schedule_heading">ホップスケジュール (%1$d)</string>
+    <string name="btn_add_hop">ホップ追加</string>
+    <string name="brew_sheet_export_heading">醸造シートエクスポート</string>
+    <string name="btn_csv_report">CSVレポート</string>
+    <string name="btn_beerxml">BeerXML</string>
+    <string name="btn_pdf_sheet">PDFシート</string>
+    <string name="btn_pro_pdf">Pro PDF</string>
+    <string name="dialog_add_hop_title">ホップ添加追加</string>
+    <string name="label_hop_variety">ホップ品種</string>
+    <string name="label_weight_g">重量 (g)</string>
+    <string name="label_aa_percent" formatted="false">AA %</string>
+    <string name="label_minutes_short">分</string>
+
+    <!-- Gravity & ABV Step -->
+    <string name="abv_heading">ショーン・テリル 屈折計ABV補正</string>
+    <string name="label_og_brix">OG Brix</string>
+    <string name="label_fg_brix">FG Brix</string>
+    <string name="label_wcf">WCF</string>
+    <string name="metric_original_sg">オリジナルSG</string>
+    <string name="metric_terrill_fg">テリルFG</string>
+    <string name="metric_abv_percent" formatted="false">ABV %</string>
+    <string name="metric_attenuation">アテニュエーション</string>
+    <string name="hydrometer_heading">比重計温度補正</string>
+    <string name="label_measured_sg">測定SG</string>
+    <string name="label_sample_temp_c">サンプル温度 °C</string>
+    <string name="label_corrected">補正済み</string>
+    <string name="log_export_heading">バッチ記録 &amp; エクスポート</string>
+    <string name="label_session_note">発酵 / テイスティングノート</string>
+    <string name="btn_log_batch">バッチ記録</string>
+    <string name="btn_export_csv_sheet">CSVシートエクスポート</string>
+    <string name="empty_logged_batches">記録されたバッチはまだありません。上記の最初のビールを記録してください。</string>
+    <string name="cd_delete_session">セッションを削除</string>
+
+    <!-- Pro Paywall Screen -->
+    <string name="paywall_title">MashForge Pro</string>
+    <string name="paywall_status_active">Proプラン有効</string>
+    <string name="paywall_status_upgrade">ブルワリーラボをアップグレード</string>
+    <string name="paywall_subtitle">AI水質レポート・モルトスキャン、マルチデバイスFirestore同期、ブランド付きPDFスペックシート、無制限の保存レシピをアンロックします。</string>
+    <string name="paywall_pending_notice">Google Playの購入確認待ちです。確認され次第、Proが自動的にアンロックされます。</string>
+    <string name="benefit_ai_scanner">AI自治体水質レポート &amp; モルトレシートパーサー (Gemini 2.5 Flash)</string>
+    <string name="benefit_cloud_sync">マルチデバイスのレシピ &amp; バッチログクラウド同期</string>
+    <string name="benefit_pdf_export">ブランド付き醸造日PDFスペックシートのエクスポート</string>
+    <string name="benefit_unlimited_recipes">無制限のカスタムレシピ &amp; 水質比較マトリックス</string>
+    <string name="badge_best_value">ベストバリュー</string>
+    <string name="btn_plan_active">有効</string>
+    <string name="btn_plan_select">選択</string>
+    <string name="btn_restore_purchases">Google Play購入を復元</string>
+    <string name="debug_pro_title">デバッグProプレビュー (テスト専用)</string>
+    <string name="debug_pro_desc">課金なしでデバッグビルドでPro機能をローカルシミュレートします。</string>
+
+    <!-- Recipes & Matrix Screen -->
+    <string name="recipes_title">レシピ &amp; 水質マトリックス</string>
+    <string name="btn_new_batch">新規バッチ</string>
+    <string name="btn_import_beerxml">BeerXMLインポート</string>
+    <string name="cd_active_recipe">アクティブ</string>
+    <string name="water_matrix_title">水質プロファイルマトリックス</string>
+    <string name="btn_pro_matrix">Proマトリックス</string>
+    <string name="water_matrix_upsell">MashForge Proですべての水道水およびターゲットプロファイルを並べて比較できます。</string>
+    <string name="dialog_new_batch_title">新規バッチ作成</string>
+    <string name="label_batch_name">バッチ名</string>
+    <string name="label_bjcp_style">BJCPスタイル</string>
+    <string name="label_batch_volume_l">バッチ容量 (L)</string>
+    <string name="dialog_import_beerxml_title">BeerXMLインポート</string>
+    <string name="label_paste_beerxml">&lt;RECIPES&gt; BeerXMLを貼り付け</string>
+
+    <!-- Settings & Sync Screen -->
+    <string name="settings_title">ラボ設定 &amp; クラウド同期</string>
+    <string name="settings_calibration_heading">計測器校正</string>
+    <string name="settings_metric_title">メートル法単位 (°C · L · kg · g)</string>
+    <string name="settings_metric_active">アクティブ: メートル法</string>
+    <string name="settings_imperial_active">アクティブ: ヤード・ポンド法 (°F · gal · lb)</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">オプションの壁紙色調 (オフの場合はMashForge Copperパレットを維持)。</string>
+    <string name="settings_cloud_sync_heading">オプションのブルワリークラウド同期</string>
+    <string name="btn_google_signin">Googleでサインイン</string>
+    <string name="btn_google_signout">サインアウト (%1$s)</string>
+    <string name="default_user_label">ユーザー</string>
+    <string name="btn_sync_now">今すぐレシピを同期</string>
+    <string name="btn_pro_cloud_sync">Proクラウド同期</string>
+    <string name="debug_settings_pro_title">デバッグProプレビュースイッチ</string>
+    <string name="debug_settings_pro_desc">AIスキャナー、Firestore同期、PDFエクスポートをオフラインでテストします。</string>
+    <string name="btn_privacy_policy">プライバシーポリシー &amp; オフライン保証</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_step_progress">ステップ %1$d/%2$d</string>
+    <string name="widget_header_format">MASHFORGE · %1$s</string>
+    <string name="widget_ph_format">pH %1$s</string>
+    <string name="widget_next_step">次のステップ →</string>
+    <string name="widget_open_lab">ラボを開く</string>
+    <string name="notif_target_format">ターゲット %1$.1f°C · レスト完了時にアクションをタップ</string>
+    <string name="notif_action_next_rest">次のレスト</string>
+    <string name="notif_action_log_hop">ホップ記録</string>
+    <string name="notif_action_stop">停止</string>
 </resources>

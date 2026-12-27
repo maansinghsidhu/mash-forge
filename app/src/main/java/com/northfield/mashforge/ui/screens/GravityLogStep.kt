@@ -29,8 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.ui.MashForgeUiState
 import com.northfield.mashforge.ui.theme.TabularMetricStyle
 
@@ -72,7 +74,10 @@ fun GravityLogStep(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Sean Terrill Refractometer ABV Correction", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.abv_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                )
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
@@ -81,7 +86,7 @@ fun GravityLogStep(
                             ogBrixText = v
                             v.toDoubleOrNull()?.let { onUpdateRefractometer(it, null, null, null, null, null) }
                         },
-                        label = { Text("OG Brix") },
+                        label = { Text(stringResource(R.string.label_og_brix)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier
@@ -94,7 +99,7 @@ fun GravityLogStep(
                             fgBrixText = v
                             v.toDoubleOrNull()?.let { onUpdateRefractometer(null, it, null, null, null, null) }
                         },
-                        label = { Text("FG Brix") },
+                        label = { Text(stringResource(R.string.label_fg_brix)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier
@@ -107,7 +112,7 @@ fun GravityLogStep(
                             wcfText = v
                             v.toDoubleOrNull()?.let { onUpdateRefractometer(null, null, it, null, null, null) }
                         },
-                        label = { Text("WCF") },
+                        label = { Text(stringResource(R.string.label_wcf)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier
@@ -122,22 +127,22 @@ fun GravityLogStep(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     MetricPill(
-                        label = "Original SG",
+                        label = stringResource(R.string.metric_original_sg),
                         value = "%.3f".format(state.refractometerResult.originalGravitySg),
                         modifier = Modifier.testTag("text_corrected_og"),
                     )
                     MetricPill(
-                        label = "Terrill FG",
+                        label = stringResource(R.string.metric_terrill_fg),
                         value = "%.3f".format(state.refractometerResult.correctedFinalGravitySg),
                         modifier = Modifier.testTag("text_corrected_fg"),
                     )
                     MetricPill(
-                        label = "ABV %",
+                        label = stringResource(R.string.metric_abv_percent),
                         value = "${state.refractometerResult.abvPercent}%",
                         modifier = Modifier.testTag("text_calculated_abv"),
                     )
                     MetricPill(
-                        label = "Attenuation",
+                        label = stringResource(R.string.metric_attenuation),
                         value = "${state.refractometerResult.apparentAttenuationPercent}%",
                     )
                 }
@@ -155,7 +160,10 @@ fun GravityLogStep(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Hydrometer Temp Compensation", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.hydrometer_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -166,7 +174,7 @@ fun GravityLogStep(
                             hydroSgText = v
                             v.toDoubleOrNull()?.let { onUpdateRefractometer(null, null, null, it, null, null) }
                         },
-                        label = { Text("Measured SG") },
+                        label = { Text(stringResource(R.string.label_measured_sg)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
@@ -177,13 +185,16 @@ fun GravityLogStep(
                             hydroTempText = v
                             v.toDoubleOrNull()?.let { onUpdateRefractometer(null, null, null, null, it, null) }
                         },
-                        label = { Text("Sample °C") },
+                        label = { Text(stringResource(R.string.label_sample_temp_c)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
                     )
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("Corrected", style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            text = stringResource(R.string.label_corrected),
+                            style = MaterialTheme.typography.labelSmall,
+                        )
                         Text(
                             text = "%.3f".format(state.refractometerResult.tempCorrectedHydrometerSg),
                             style = TabularMetricStyle,
@@ -205,11 +216,14 @@ fun GravityLogStep(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Log Batch & Export", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.log_export_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 OutlinedTextField(
                     value = notesText,
                     onValueChange = { notesText = it },
-                    label = { Text("Fermentation / Tasting Note") },
+                    label = { Text(stringResource(R.string.label_session_note)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -227,19 +241,22 @@ fun GravityLogStep(
                         modifier = Modifier.testTag("btn_log_session"),
                     ) {
                         Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
-                        Text(" Log Batch")
+                        Text(
+                            text = stringResource(R.string.btn_log_batch),
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                     OutlinedButton(
                         onClick = onExportCsv,
                         modifier = Modifier.testTag("btn_export_csv_gravity"),
                     ) {
-                        Text("Export CSV Sheet")
+                        Text(stringResource(R.string.btn_export_csv_sheet))
                     }
                 }
 
                 if (state.sessions.isEmpty()) {
                     Text(
-                        text = "No logged batches yet. Record your first brew above.",
+                        text = stringResource(R.string.empty_logged_batches),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -278,7 +295,10 @@ fun GravityLogStep(
                                     }
                                 }
                                 IconButton(onClick = { onDeleteSession(session.id) }) {
-                                    Icon(Icons.Filled.Delete, contentDescription = "Delete session")
+                                    Icon(
+                                        imageVector = Icons.Filled.Delete,
+                                        contentDescription = stringResource(R.string.cd_delete_session),
+                                    )
                                 }
                             }
                         }

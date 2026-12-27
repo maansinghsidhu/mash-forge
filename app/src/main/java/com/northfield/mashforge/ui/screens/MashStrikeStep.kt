@@ -42,8 +42,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.mashforge.R
 import com.northfield.mashforge.domain.engine.BrewChemistryEngine
 import com.northfield.mashforge.domain.model.GrainCategory
 import com.northfield.mashforge.nativebridge.BrewTimerNotifier
@@ -86,14 +88,20 @@ fun MashStrikeStep(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Palmer Strike-Water Infusion", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.mash_strike_heading),
+                    style = MaterialTheme.typography.titleMedium,
+                )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Mash Target", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = stringResource(R.string.mash_target_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -119,7 +127,10 @@ fun MashStrikeStep(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Grain Temp", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = stringResource(R.string.mash_grain_temp_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -142,7 +153,10 @@ fun MashStrikeStep(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Mash Ratio (L/kg)", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = stringResource(R.string.mash_ratio_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -166,21 +180,21 @@ fun MashStrikeStep(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     MetricPill(
-                        label = "Strike Temp",
+                        label = stringResource(R.string.metric_strike_temp),
                         value = formatTemp(state.mashResult.strikeTempC, isMetric),
                         modifier = Modifier.testTag("text_strike_temp"),
                     )
                     MetricPill(
-                        label = "Mash Water",
+                        label = stringResource(R.string.metric_mash_water),
                         value = formatVolume(state.mashResult.mashWaterLiters, isMetric),
                         modifier = Modifier.testTag("text_mash_water_vol"),
                     )
                     MetricPill(
-                        label = "Sparge Water",
+                        label = stringResource(R.string.metric_sparge_water),
                         value = formatVolume(state.mashResult.spargeWaterLiters, isMetric),
                     )
                     MetricPill(
-                        label = "Tun Volume",
+                        label = stringResource(R.string.metric_tun_volume),
                         value = formatVolume(state.mashResult.totalMashVolumeLiters, isMetric),
                     )
                 }
@@ -207,12 +221,16 @@ fun MashStrikeStep(
                     Column(modifier = Modifier.weight(1f)) {
                         val totalSteps = state.timerState.steps.size.coerceAtLeast(1)
                         Text(
-                            text = "BREW STEP ${state.timerState.activeStepIndex + 1}/$totalSteps",
+                            text = stringResource(
+                                R.string.brew_step_counter,
+                                state.timerState.activeStepIndex + 1,
+                                totalSteps,
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Text(
-                            text = currentStep?.title ?: "Mash Rest",
+                            text = currentStep?.title ?: stringResource(R.string.brew_step_default),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
@@ -253,7 +271,12 @@ fun MashStrikeStep(
                             contentDescription = null,
                         )
                         Text(
-                            text = if (state.timerState.isRunning) " Pause Timer" else " Start Timer & Notify",
+                            text = if (state.timerState.isRunning) {
+                                stringResource(R.string.btn_pause_timer)
+                            } else {
+                                stringResource(R.string.btn_start_timer)
+                            },
+                            modifier = Modifier.padding(start = 4.dp),
                         )
                     }
                     OutlinedButton(
@@ -261,7 +284,10 @@ fun MashStrikeStep(
                         modifier = Modifier.testTag("btn_next_brew_step"),
                     ) {
                         Icon(Icons.Filled.SkipNext, contentDescription = null)
-                        Text(" Next Step")
+                        Text(
+                            text = stringResource(R.string.btn_next_step),
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                 }
             }
@@ -284,7 +310,10 @@ fun MashStrikeStep(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Grain Bill (${state.activeRecipe.grainBill.size})",
+                        text = stringResource(
+                            R.string.grain_bill_heading,
+                            state.activeRecipe.grainBill.size,
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     OutlinedButton(
@@ -292,7 +321,10 @@ fun MashStrikeStep(
                         modifier = Modifier.testTag("btn_add_grain"),
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = null)
-                        Text(" Add Malt")
+                        Text(
+                            text = stringResource(R.string.btn_add_malt),
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
                     }
                 }
 
@@ -312,7 +344,10 @@ fun MashStrikeStep(
                         }
                         if (state.activeRecipe.grainBill.size > 1) {
                             IconButton(onClick = { onRemoveGrain(grain.id) }) {
-                                Icon(Icons.Filled.Delete, contentDescription = "Remove ${grain.name}")
+                                Icon(
+                                    imageVector = Icons.Filled.Delete,
+                                    contentDescription = stringResource(R.string.cd_remove_item, grain.name),
+                                )
                             }
                         }
                     }
@@ -345,7 +380,7 @@ private fun AddGrainDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Fermentable") },
+        title = { Text(stringResource(R.string.dialog_add_grain_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -354,7 +389,7 @@ private fun AddGrainDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Malt Name") },
+                    label = { Text(stringResource(R.string.label_malt_name)) },
                     singleLine = true,
                     modifier = Modifier.testTag("input_grain_name"),
                 )
@@ -362,7 +397,7 @@ private fun AddGrainDialog(
                     OutlinedTextField(
                         value = kg,
                         onValueChange = { kg = it },
-                        label = { Text("Weight (kg)") },
+                        label = { Text(stringResource(R.string.label_weight_kg)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
@@ -370,7 +405,7 @@ private fun AddGrainDialog(
                     OutlinedTextField(
                         value = lov,
                         onValueChange = { lov = it },
-                        label = { Text("Lovibond (°L)") },
+                        label = { Text(stringResource(R.string.label_lovibond)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
@@ -399,11 +434,11 @@ private fun AddGrainDialog(
                 },
                 modifier = Modifier.testTag("btn_confirm_add_grain"),
             ) {
-                Text("Add")
+                Text(stringResource(R.string.btn_add))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
         },
     )
 }

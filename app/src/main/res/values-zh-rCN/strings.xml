@@ -1,12 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MashForge</string>
-    <string name="widget_label">MashForge 酿造水实验室</string>
-    <string name="widget_description">显示当前糖化或煮沸阶段、目标温度和预计 pH 值。</string>
+    <string name="widget_label">MashForge 糖化与煮沸步骤</string>
+    <string name="widget_description">显示当前糖化或煮沸步骤、目标温度以及预计糖化pH值。</string>
     <string name="notification_channel_name">酿造日步骤计时器</string>
-    <string name="notification_channel_desc">糖化休止和酒花添加的倒计时警报。</string>
+    <string name="notification_channel_desc">糖化休息及酒花添加倒计时提醒。</string>
     <string name="shortcut_water_short">水质实验室</string>
-    <string name="shortcut_water_long">打开水质化学与盐分求解器</string>
-    <string name="shortcut_abv_short">ABV 实验室</string>
-    <string name="shortcut_abv_long">打开折光仪 ABV 计算器</string>
+    <string name="shortcut_water_long">打开水质化学与盐类计算器</string>
+    <string name="shortcut_abv_short">ABV实验室</string>
+    <string name="shortcut_abv_long">打开折光仪ABV计算器</string>
+
+    <!-- Navigation & Header -->
+    <string name="cd_recipes">配方</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_settings_sync">设置与同步</string>
+    <string name="cd_mashforge_pro">MashForge Pro</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="btn_go_pro">升级 Pro</string>
+    <string name="step_water">水质</string>
+    <string name="step_mash">糖化</string>
+    <string name="step_boil">煮沸</string>
+    <string name="step_abv">ABV</string>
+    <string name="step_tab_format">%1$d. %2$s</string>
+    <string name="dialog_export_preview_title">导出预览</string>
+    <string name="btn_done">完成</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_apply">应用</string>
+    <string name="btn_add">添加</string>
+    <string name="btn_create">创建</string>
+    <string name="btn_import">导入</string>
+
+    <!-- Interactive Canvas -->
+    <string name="canvas_srm_label">%1$s SRM</string>
+    <string name="canvas_ibu_label">%1$s IBU</string>
+    <string name="canvas_beer_color_cd">啤酒颜色预览 %1$s SRM</string>
+    <string name="canvas_mash_ph_heading">糖化 pH</string>
+    <string name="canvas_so4_cl_heading">SO₄:Cl 比率</string>
+    <string name="canvas_malty_endpoint">麦香型 (Cl⁻)</string>
+    <string name="canvas_spectrum_title">硫酸盐 / 氯化物 光谱</string>
+    <string name="canvas_crisp_endpoint">爽口型 (SO₄²⁻)</string>
+    <string name="canvas_slider_cd">硫酸盐与氯化物平衡光谱滑块</string>
+    <string name="chip_balance_malty">麦香 1:2</string>
+    <string name="chip_balance_balanced">平衡 1:1</string>
+    <string name="chip_balance_crisp">爽口 3:1</string>
+
+    <!-- Water Lab Step -->
+    <string name="water_source_heading">源头市政水质</string>
+    <string name="btn_edit_ions">编辑离子</string>
+    <string name="water_source_ppm_summary">源水 (ppm): Ca %1$d · Mg %2$d · Na %3$d · Cl %4$d · SO₄ %5$d · HCO₃ %6$d</string>
+    <string name="ai_scanner_title">AI 水质报告扫描仪</string>
+    <string name="ai_scanner_desc_pro">从市政PDF、照片或粘贴文本中提取 Ca/Mg/Na/Cl/SO₄/HCO₃。</string>
+    <string name="ai_scanner_desc_free">Pro: 通过 Gemini 解析市政水质报告与麦芽收据。</string>
+    <string name="btn_scanner_pro">Pro</string>
+    <string name="btn_scanner_hide">隐藏</string>
+    <string name="btn_scanner_scan">扫描</string>
+    <string name="water_solver_heading">糖化水矿物盐与酸计算器</string>
+    <string name="water_ra_format">RA %1$s ppm</string>
+    <string name="water_target_ph_label">目标糖化 pH</string>
+    <string name="acid_phosphoric_10" formatted="false">酸：磷酸 10%</string>
+    <string name="acid_lactic_88" formatted="false">酸：乳酸 88%</string>
+    <string name="metric_gypsum">石膏 (CaSO₄)</string>
+    <string name="metric_cacl2">氯化钙 (CaCl₂)</string>
+    <string name="metric_epsom">泻盐 (MgSO₄)</string>
+    <string name="metric_phosphoric_10" formatted="false">磷酸 10%</string>
+    <string name="metric_lactic_88" formatted="false">乳酸 88%</string>
+    <string name="dialog_edit_water_title">源水离子 (ppm)</string>
+    <string name="label_profile_name">配置文件名称</string>
+    <string name="default_custom_water_name">自定义水质</string>
+    <string name="label_paste_report">粘贴水质报告或麦芽清单</string>
+    <string name="btn_pick_photo">选择照片</string>
+    <string name="btn_sample_report">样本报告</string>
+    <string name="btn_extract">提取</string>
+    <string name="btn_apply_to_batch">应用到批次</string>
+
+    <!-- Mash & Strike Step -->
+    <string name="mash_strike_heading">帕尔默投料水温计算</string>
+    <string name="mash_target_label">糖化目标温度</string>
+    <string name="mash_grain_temp_label">麦芽温度</string>
+    <string name="mash_ratio_label">料水比 (L/kg)</string>
+    <string name="metric_strike_temp">投料水温</string>
+    <string name="metric_mash_water">糖化用水</string>
+    <string name="metric_sparge_water">洗糟用水</string>
+    <string name="metric_tun_volume">糖化槽容量</string>
+    <string name="brew_step_counter">酿造步骤 %1$d/%2$d</string>
+    <string name="brew_step_default">糖化休息</string>
+    <string name="btn_pause_timer">暂停计时器</string>
+    <string name="btn_start_timer">启动计时器并通知</string>
+    <string name="btn_next_step">下一步</string>
+    <string name="grain_bill_heading">麦芽表 (%1$d)</string>
+    <string name="btn_add_malt">添加麦芽</string>
+    <string name="cd_remove_item">移除 %1$s</string>
+    <string name="dialog_add_grain_title">添加可发酵物</string>
+    <string name="label_malt_name">麦芽名称</string>
+    <string name="label_weight_kg">重量 (kg)</string>
+    <string name="label_lovibond">罗维朋 (°L)</string>
+
+    <!-- Boil & Color Step -->
+    <string name="boil_heading">Tinseth 苦味度与 Morey 颜色</string>
+    <string name="metric_est_og">预计 OG</string>
+    <string name="metric_tinseth_ibu">Tinseth IBU</string>
+    <string name="metric_morey_srm">Morey SRM</string>
+    <string name="metric_ebc">EBC</string>
+    <string name="hop_schedule_heading">酒花投放计划 (%1$d)</string>
+    <string name="btn_add_hop">添加酒花</string>
+    <string name="brew_sheet_export_heading">酿造单导出</string>
+    <string name="btn_csv_report">CSV 报告</string>
+    <string name="btn_beerxml">BeerXML</string>
+    <string name="btn_pdf_sheet">PDF 酿造单</string>
+    <string name="btn_pro_pdf">Pro PDF</string>
+    <string name="dialog_add_hop_title">添加酒花投放</string>
+    <string name="label_hop_variety">酒花品种</string>
+    <string name="label_weight_g">重量 (g)</string>
+    <string name="label_aa_percent" formatted="false">α酸 %</string>
+    <string name="label_minutes_short">分钟</string>
+
+    <!-- Gravity & ABV Step -->
+    <string name="abv_heading">肖恩·特里尔 (Sean Terrill) 折光仪 ABV 修正</string>
+    <string name="label_og_brix">原始 Brix</string>
+    <string name="label_fg_brix">发酵后 Brix</string>
+    <string name="label_wcf">折光修正系数 (WCF)</string>
+    <string name="metric_original_sg">原始比重 (Original SG)</string>
+    <string name="metric_terrill_fg">特里尔折算 FG</string>
+    <string name="metric_abv_percent" formatted="false">酒精度 % (ABV)</string>
+    <string name="metric_attenuation">发酵度</string>
+    <string name="hydrometer_heading">比重计温度补偿</string>
+    <string name="label_measured_sg">实测比重</string>
+    <string name="label_sample_temp_c">样品温度 °C</string>
+    <string name="label_corrected">已补偿</string>
+    <string name="log_export_heading">记录批次并导出</string>
+    <string name="label_session_note">发酵 / 品鉴记录</string>
+    <string name="btn_log_batch">记录批次</string>
+    <string name="btn_export_csv_sheet">导出 CSV 表格</string>
+    <string name="empty_logged_batches">尚无记录的批次。在上方记录您的第一锅啤酒。</string>
+    <string name="cd_delete_session">删除会话</string>
+
+    <!-- Pro Paywall Screen -->
+    <string name="paywall_title">MashForge Pro</string>
+    <string name="paywall_status_active">Pro 版已激活</string>
+    <string name="paywall_status_upgrade">升级酿造实验室</string>
+    <string name="paywall_subtitle">解锁 AI 水质报告与麦芽账单扫描、多设备 Firestore 云同步、品牌化 PDF 规格单及无限保存配方。</string>
+    <string name="paywall_pending_notice">您的 Google Play 购买正在等待确认。确认后 Pro 将自动解锁。</string>
+    <string name="benefit_ai_scanner">AI 市政水质报告与麦芽收据解析器 (Gemini 2.5 Flash)</string>
+    <string name="benefit_cloud_sync">多设备配方与批次日志云同步</string>
+    <string name="benefit_pdf_export">品牌化酿造日 PDF 规格单导出</string>
+    <string name="benefit_unlimited_recipes">无限自定义配方与水质对比矩阵</string>
+    <string name="badge_best_value">超值推荐</string>
+    <string name="btn_plan_active">已激活</string>
+    <string name="btn_plan_select">选择</string>
+    <string name="btn_restore_purchases">恢复 Google Play 购买</string>
+    <string name="debug_pro_title">调试 Pro 预览 (仅限测试)</string>
+    <string name="debug_pro_desc">在调试版本中本地模拟 Pro 功能，无需计费。</string>
+
+    <!-- Recipes & Matrix Screen -->
+    <string name="recipes_title">配方与水质矩阵</string>
+    <string name="btn_new_batch">新批次</string>
+    <string name="btn_import_beerxml">导入 BeerXML</string>
+    <string name="cd_active_recipe">活跃</string>
+    <string name="water_matrix_title">水质配置文件矩阵</string>
+    <string name="btn_pro_matrix">Pro 矩阵</string>
+    <string name="water_matrix_upsell">在 MashForge Pro 中并排对比所有市政源水与目标水质配置文件。</string>
+    <string name="dialog_new_batch_title">创建新批次</string>
+    <string name="label_batch_name">批次名称</string>
+    <string name="label_bjcp_style">BJCP 风格</string>
+    <string name="label_batch_volume_l">批次容量 (L)</string>
+    <string name="dialog_import_beerxml_title">导入 BeerXML</string>
+    <string name="label_paste_beerxml">粘贴 &lt;RECIPES&gt; BeerXML</string>
+
+    <!-- Settings & Sync Screen -->
+    <string name="settings_title">实验室设置与云同步</string>
+    <string name="settings_calibration_heading">仪器校准</string>
+    <string name="settings_metric_title">公制单位 (°C · L · kg · g)</string>
+    <string name="settings_metric_active">当前: 公制</string>
+    <string name="settings_imperial_active">当前: 英制 (°F · gal · lb)</string>
+    <string name="settings_dynamic_color_title">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_desc">可选壁纸色彩渲染（关闭则保持 MashForge 铜色调色板）。</string>
+    <string name="settings_cloud_sync_heading">可选酿造室云同步</string>
+    <string name="btn_google_signin">使用 Google 账号登录</string>
+    <string name="btn_google_signout">退出登录 (%1$s)</string>
+    <string name="default_user_label">用户</string>
+    <string name="btn_sync_now">立即同步配方</string>
+    <string name="btn_pro_cloud_sync">Pro 云同步</string>
+    <string name="debug_settings_pro_title">调试 Pro 预览开关</string>
+    <string name="debug_settings_pro_desc">离线测试 AI 扫描仪、Firestore 同步和 PDF 导出。</string>
+    <string name="btn_privacy_policy">隐私政策与离线保证</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_step_progress">步骤 %1$d/%2$d</string>
+    <string name="widget_header_format">MASHFORGE · %1$s</string>
+    <string name="widget_ph_format">pH %1$s</string>
+    <string name="widget_next_step">下一步 →</string>
+    <string name="widget_open_lab">打开实验室</string>
+    <string name="notif_target_format">目标 %1$.1f°C · 休息结束时点击操作</string>
+    <string name="notif_action_next_rest">下一步休息</string>
+    <string name="notif_action_log_hop">记录酒花</string>
+    <string name="notif_action_stop">停止</string>
 </resources>

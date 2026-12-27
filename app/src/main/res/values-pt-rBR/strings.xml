@@ -1,12 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MashForge</string>
-    <string name="widget_label">Laboratório de Mostragem MashForge</string>
-    <string name="widget_description">Mostra a etapa atual de mostragem ou fervura, temperatura alvo e pH previsto.</string>
-    <string name="notification_channel_name">Temporizador do Dia de Braagem</string>
-    <string name="notification_channel_desc">Alertas de contagem regressiva para repouso de mostragem e adição de lúpulo.</string>
-    <string name="shortcut_water_short">Lab de Água</string>
-    <string name="shortcut_water_long">Abrir Química da Água e Solução de Sais</string>
-    <string name="shortcut_abv_short">Lab de ABV</string>
-    <string name="shortcut_abv_long">Abrir Calculadora de ABV por Refratômetro</string>
+    <string name="widget_label">Passo de Mostragem MashForge</string>
+    <string name="widget_description">Exibe a etapa atual de mostragem ou fervura, temperatura alvo e pH previsto do mosto.</string>
+    <string name="notification_channel_name">Temporizador do Dia de Bräu</string>
+    <string name="notification_channel_desc">Alertas de contagem regressiva para pausas de mostragem e adição de lúpulo.</string>
+    <string name="shortcut_water_short">Lab. da Água</string>
+    <string name="shortcut_water_long">Abrir Química da Água e Solucionador de Sais</string>
+    <string name="shortcut_abv_short">Lab. ABV</string>
+    <string name="shortcut_abv_long">Abrir Calculadora ABV por Refratômetro</string>
+
+    <!-- Navigation & Header -->
+    <string name="cd_recipes">Receitas</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_settings_sync">Configurações e Sincronização</string>
+    <string name="cd_mashforge_pro">MashForge Pro</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="btn_go_pro">Assinar Pro</string>
+    <string name="step_water">Água</string>
+    <string name="step_mash">Mostragem</string>
+    <string name="step_boil">Fervura</string>
+    <string name="step_abv">ABV</string>
+    <string name="step_tab_format">%1$d. %2$s</string>
+    <string name="dialog_export_preview_title">Visualização de Exportação</string>
+    <string name="btn_done">Concluído</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_apply">Aplicar</string>
+    <string name="btn_add">Adicionar</string>
+    <string name="btn_create">Criar</string>
+    <string name="btn_import">Importar</string>
+
+    <!-- Interactive Canvas -->
+    <string name="canvas_srm_label">%1$s SRM</string>
+    <string name="canvas_ibu_label">%1$s IBU</string>
+    <string name="canvas_beer_color_cd">Pré-visualização da cor da cerveja %1$s SRM</string>
+    <string name="canvas_mash_ph_heading">pH DA MOSTRAGEM</string>
+    <string name="canvas_so4_cl_heading">RELAÇÃO SO₄:Cl</string>
+    <string name="canvas_malty_endpoint">Malteado (Cl⁻)</string>
+    <string name="canvas_spectrum_title">Espectro de Sulfato / Cloreto</string>
+    <string name="canvas_crisp_endpoint">Seco/Claro (SO₄²⁻)</string>
+    <string name="canvas_slider_cd">Controle deslizante de equilíbrio de sulfato para cloreto</string>
+    <string name="chip_balance_malty">Malteado 1:2</string>
+    <string name="chip_balance_balanced">Equilibrado 1:1</string>
+    <string name="chip_balance_crisp">Seco 3:1</string>
+
+    <!-- Water Lab Step -->
+    <string name="water_source_heading">Água da Rede / Origem</string>
+    <string name="btn_edit_ions">Editar Íons</string>
+    <string name="water_source_ppm_summary">Origem (ppm): Ca %1$d · Mg %2$d · Na %3$d · Cl %4$d · SO₄ %5$d · HCO₃ %6$d</string>
+    <string name="ai_scanner_title">Scanner IA de Relatório de Água</string>
+    <string name="ai_scanner_desc_pro">Extraia Ca/Mg/Na/Cl/SO₄/HCO₃ de PDFs municipais, fotos ou texto colado.</string>
+    <string name="ai_scanner_desc_free">Pro: Analise relatórios de água e recibos de malte via Gemini.</string>
+    <string name="btn_scanner_pro">Pro</string>
+    <string name="btn_scanner_hide">Ocultar</string>
+    <string name="btn_scanner_scan">Escanear</string>
+    <string name="water_solver_heading">Solucionador de Sais e Ácidos para Água de Mostragem</string>
+    <string name="water_ra_format">AR %1$s ppm</string>
+    <string name="water_target_ph_label">pH Alvo da Mostragem</string>
+    <string name="acid_phosphoric_10" formatted="false">Ácido: Fosfórico 10%</string>
+    <string name="acid_lactic_88" formatted="false">Ácido: Lático 88%</string>
+    <string name="metric_gypsum">Gesso (CaSO₄)</string>
+    <string name="metric_cacl2">Cloreto de Cálcio (CaCl₂)</string>
+    <string name="metric_epsom">Sal de Epsom (MgSO₄)</string>
+    <string name="metric_phosphoric_10" formatted="false">Fosfórico 10%</string>
+    <string name="metric_lactic_88" formatted="false">Lático 88%</string>
+    <string name="dialog_edit_water_title">Íons da Água de Origem (ppm)</string>
+    <string name="label_profile_name">Nome do Perfil</string>
+    <string name="default_custom_water_name">Água Personalizada</string>
+    <string name="label_paste_report">Colar Relatório de Água ou Lista de Maltes</string>
+    <string name="btn_pick_photo">Escolher Foto</string>
+    <string name="btn_sample_report">Relatório de Exemplo</string>
+    <string name="btn_extract">Extrair</string>
+    <string name="btn_apply_to_batch">Aplicar ao Lote</string>
+
+    <!-- Mash & Strike Step -->
+    <string name="mash_strike_heading">Infusão de Água de Amassa (Palmer)</string>
+    <string name="mash_target_label">Alvo da Mostragem</string>
+    <string name="mash_grain_temp_label">Temp. do Grão</string>
+    <string name="mash_ratio_label">Relação de Mostragem (L/kg)</string>
+    <string name="metric_strike_temp">Temp. de Infusão</string>
+    <string name="metric_mash_water">Água de Mostragem</string>
+    <string name="metric_sparge_water">Água de Lavagem (Sparge)</string>
+    <string name="metric_tun_volume">Volume da Panela</string>
+    <string name="brew_step_counter">ETAPA DE FABRICAÇÃO %1$d/%2$d</string>
+    <string name="brew_step_default">Pausa de Mostragem</string>
+    <string name="btn_pause_timer">Pausar Temporizador</string>
+    <string name="btn_start_timer">Iniciar Temp. e Notificar</string>
+    <string name="btn_next_step">Próxima Etapa</string>
+    <string name="grain_bill_heading">Lista de Maltes (%1$d)</string>
+    <string name="btn_add_malt">Adicionar Malte</string>
+    <string name="cd_remove_item">Remover %1$s</string>
+    <string name="dialog_add_grain_title">Adicionar Fermentável</string>
+    <string name="label_malt_name">Nome do Malte</string>
+    <string name="label_weight_kg">Peso (kg)</string>
+    <string name="label_lovibond">Lovibond (°L)</string>
+
+    <!-- Boil & Color Step -->
+    <string name="boil_heading">Amargor Tinseth e Cor Morey</string>
+    <string name="metric_est_og">OG Est.</string>
+    <string name="metric_tinseth_ibu">IBU Tinseth</string>
+    <string name="metric_morey_srm">SRM Morey</string>
+    <string name="metric_ebc">EBC</string>
+    <string name="hop_schedule_heading">Cronograma de Lúpulo (%1$d)</string>
+    <string name="btn_add_hop">Adicionar Lúpulo</string>
+    <string name="brew_sheet_export_heading">Exportar Ficha de Produção</string>
+    <string name="btn_csv_report">Relatório CSV</string>
+    <string name="btn_beerxml">BeerXML</string>
+    <string name="btn_pdf_sheet">Ficha PDF</string>
+    <string name="btn_pro_pdf">PDF Pro</string>
+    <string name="dialog_add_hop_title">Adicionar Adição de Lúpulo</string>
+    <string name="label_hop_variety">Variedade de Lúpulo</string>
+    <string name="label_weight_g">Peso (g)</string>
+    <string name="label_aa_percent" formatted="false">% AA</string>
+    <string name="label_minutes_short">min</string>
+
+    <!-- Gravity & ABV Step -->
+    <string name="abv_heading">Correção ABV por Refratômetro (Sean Terrill)</string>
+    <string name="label_og_brix">Brix OG</string>
+    <string name="label_fg_brix">Brix FG</string>
+    <string name="label_wcf">FCR (WCF)</string>
+    <string name="metric_original_sg">Densidade Original (SG)</string>
+    <string name="metric_terrill_fg">FG Terrill</string>
+    <string name="metric_abv_percent" formatted="false">% ABV</string>
+    <string name="metric_attenuation">Atenuação</string>
+    <string name="hydrometer_heading">Compensação de Temp. do Hidrômetro</string>
+    <string name="label_measured_sg">SG Medida</string>
+    <string name="label_sample_temp_c">Temp. Amostra °C</string>
+    <string name="label_corrected">Corrigida</string>
+    <string name="log_export_heading">Registrar Lote e Exportar</string>
+    <string name="label_session_note">Nota de Fermentação / Degustação</string>
+    <string name="btn_log_batch">Registrar Lote</string>
+    <string name="btn_export_csv_sheet">Exportar Ficha CSV</string>
+    <string name="empty_logged_batches">Ainda não há lotes registrados. Registre sua primeira brassagem acima.</string>
+    <string name="cd_delete_session">Excluir sessão</string>
+
+    <!-- Pro Paywall Screen -->
+    <string name="paywall_title">MashForge Pro</string>
+    <string name="paywall_status_active">Nível Pro Ativo</string>
+    <string name="paywall_status_upgrade">Atualizar Laboratório Cervejeiro</string>
+    <string name="paywall_subtitle">Desbloqueie análise IA de água e maltes, sincronização multidispositivo no Firestore, fichas PDF customizadas e receitas salvas ilimitadas.</string>
+    <string name="paywall_pending_notice">Sua compra no Google Play está pendente de confirmação. O Pro será desbloqueado automaticamente após a confirmação.</string>
+    <string name="benefit_ai_scanner">Analisador IA de relatórios de água e recibos de malte (Gemini 2.5 Flash)</string>
+    <string name="benefit_cloud_sync">Sincronização em nuvem multidispositivo de receitas e lotes</string>
+    <string name="benefit_pdf_export">Exportação de ficha técnica PDF personalizada</string>
+    <string name="benefit_unlimited_recipes">Receitas personalizadas ilimitadas e matriz de comparação de água</string>
+    <string name="badge_best_value">MELHOR VALOR</string>
+    <string name="btn_plan_active">Ativo</string>
+    <string name="btn_plan_select">Selecionar</string>
+    <string name="btn_restore_purchases">Restaurar Compras do Google Play</string>
+    <string name="debug_pro_title">Depurar Pré-via Pro (Apenas Teste)</string>
+    <string name="debug_pro_desc">Simule recursos Pro localmente em compilações de depuração sem cobrança.</string>
+
+    <!-- Recipes & Matrix Screen -->
+    <string name="recipes_title">Receitas e Matriz de Água</string>
+    <string name="btn_new_batch">Novo Lote</string>
+    <string name="btn_import_beerxml">Importar BeerXML</string>
+    <string name="cd_active_recipe">Ativa</string>
+    <string name="water_matrix_title">Matriz de Perfis de Água</string>
+    <string name="btn_pro_matrix">Matriz Pro</string>
+    <string name="water_matrix_upsell">Compare todos os perfis municipais e alvo lado a lado no MashForge Pro.</string>
+    <string name="dialog_new_batch_title">Criar Novo Lote</string>
+    <string name="label_batch_name">Nome do Lote</string>
+    <string name="label_bjcp_style">Estilo BJCP</string>
+    <string name="label_batch_volume_l">Volume do Lote (L)</string>
+    <string name="dialog_import_beerxml_title">Importar BeerXML</string>
+    <string name="label_paste_beerxml">Colar &lt;RECIPES&gt; BeerXML</string>
+
+    <!-- Settings & Sync Screen -->
+    <string name="settings_title">Configurações e Sincronização em Nuvem</string>
+    <string name="settings_calibration_heading">Calibração de Instrumentos</string>
+    <string name="settings_metric_title">Unidades Métricas (°C · L · kg · g)</string>
+    <string name="settings_metric_active">Ativo: Métrico</string>
+    <string name="settings_imperial_active">Ativo: Imperial (°F · gal · lb)</string>
+    <string name="settings_dynamic_color_title">Cor Dinâmica Material You</string>
+    <string name="settings_dynamic_color_desc">Tonalidade opcional de papel de parede (desativado mantém a paleta MashForge Copper).</string>
+    <string name="settings_cloud_sync_heading">Sincronização em Nuvem Opcional</string>
+    <string name="btn_google_signin">Entrar com o Google</string>
+    <string name="btn_google_signout">Sair (%1$s)</string>
+    <string name="default_user_label">Usuário</string>
+    <string name="btn_sync_now">Sincronizar Receitas Agora</string>
+    <string name="btn_pro_cloud_sync">Cloud Sync Pro</string>
+    <string name="debug_settings_pro_title">Interruptor de Depuração Pro</string>
+    <string name="debug_settings_pro_desc">Teste o scanner IA, sincronização do Firestore e exportação em PDF offline.</string>
+    <string name="btn_privacy_policy">Política de Privacidade e Garantia Offline</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_step_progress">ETAPA %1$d/%2$d</string>
+    <string name="widget_header_format">MASHFORGE · %1$s</string>
+    <string name="widget_ph_format">pH %1$s</string>
+    <string name="widget_next_step">Próxima Etapa →</string>
+    <string name="widget_open_lab">Abrir Laboratório</string>
+    <string name="notif_target_format">Alvo %1$.1f°C · Toque ao concluir o descanso</string>
+    <string name="notif_action_next_rest">Próxima Pausa</string>
+    <string name="notif_action_log_hop">Registrar Lúpulo</string>
+    <string name="notif_action_stop">Parar</string>
 </resources>
